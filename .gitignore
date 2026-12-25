@@ -1,0 +1,20 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+*.tmp

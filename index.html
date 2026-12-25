@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0f17">
+  <title>Dubai Radar — Jobs &amp; Rooms</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #192234;
+      --surface-3: #222e45;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --subtle: #64748b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --red: #fb7185;
+      --red-soft: rgba(251, 113, 133, 0.16);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.15);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(circle at 15% -10%, rgba(56, 189, 248, 0.12), transparent 42%),
+        radial-gradient(circle at 90% 0%, rgba(52, 211, 153, 0.08), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: max(2rem, env(safe-area-inset-bottom));
+    }
+
+    .app {
+      width: 100%;
+      max-width: 960px;
+      margin-inline: auto;
+      padding-inline: 1rem;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(11, 15, 23, 0.84);
+      border-bottom: 1px solid var(--border);
+      padding-block: 0.85rem;
+      padding-top: max(0.85rem, env(safe-area-inset-top));
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      max-width: 960px;
+      margin-inline: auto;
+      padding-inline: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--green);
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.18);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .refresh-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.85rem;
+      min-height: 44px;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-shrink: 0;
+      transition: background-color 140ms ease, border-color 140ms ease, transform 100ms ease;
+    }
+
+    .refresh-btn:hover {
+      background: var(--surface-3);
+      border-color: var(--accent);
+    }
+
+    .refresh-btn:active {
+      transform: scale(0.98);
+    }
+
+    .refresh-btn:focus-visible,
+    .tab-btn:focus-visible,
+    .chip:focus-visible,
+    .cta-link:focus-visible,
+    .search-input:focus-visible,
+    .sort-select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-block: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.8rem 0.9rem;
+    }
+
+    .stat-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-top: 0.15rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-value.accent { color: var(--accent); }
+    .stat-value.green { color: var(--green); }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.3rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      min-height: 44px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--surface-3);
+      color: var(--text);
+      box-shadow: inset 0 0 0 1px var(--border-strong);
+    }
+
+    .tab-count {
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--muted);
+    }
+
+    .tab-btn[aria-selected="true"] .tab-count {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .controls-row {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1 1 200px;
+      min-height: 44px;
+      padding: 0.55rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.92rem;
+    }
+
+    .search-input::placeholder {
+      color: var(--subtle);
+    }
+
+    .sort-select {
+      min-height: 44px;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .chips {
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding-bottom: 0.15rem;
+      scrollbar-width: none;
+    }
+
+    .chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.42rem 0.78rem;
+      min-height: 36px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .chip[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--accent);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.85rem;
+    }
+
+    @media (min-width: 760px) {
+      .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      box-shadow: var(--shadow);
+      content-visibility: auto;
+      contain-intrinsic-size: 280px;
+    }
+
+    .card.has-flags {
+      border-color: rgba(251, 113, 133, 0.34);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    .card-subtitle {
+      margin: 0.2rem 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .score-pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding: 0.28rem 0.58rem;
+      border-radius: 999px;
+      background: var(--surface-3);
+      color: var(--text);
+      flex-shrink: 0;
+      border: 1px solid var(--border-strong);
+    }
+
+    .score-pill.high {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: rgba(52, 211, 153, 0.32);
+    }
+
+    .score-pill.mid {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.32);
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.24rem 0.56rem;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .badge.green {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .badge.accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    .badge.purple {
+      background: var(--purple-soft);
+      color: var(--purple);
+      border-color: rgba(167, 139, 250, 0.3);
+    }
+
+    .badge.amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    .badge.red {
+      background: var(--red-soft);
+      color: var(--red);
+      border-color: rgba(251, 113, 133, 0.4);
+    }
+
+    .price-line {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .price-main {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--green);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price-old {
+      font-size: 0.85rem;
+      color: var(--subtle);
+      text-decoration: line-through;
+    }
+
+    .meta-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.3rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .meta-list strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .notes {
+      margin: 0;
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      background: rgba(25, 34, 52, 0.65);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+    }
+
+    .flags-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+      padding-top: 0.1rem;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 0.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .seen-date {
+      font-size: 0.76rem;
+      color: var(--subtle);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cta-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: #06121f;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      flex: 1 1 auto;
+      max-width: 220px;
+      transition: filter 140ms ease, transform 100ms ease;
+    }
+
+    .cta-link:hover {
+      filter: brightness(1.08);
+    }
+
+    .cta-link:active {
+      transform: scale(0.98);
+    }
+
+    .cta-link.disabled {
+      background: var(--surface-3);
+      color: var(--subtle);
+      pointer-events: none;
+    }
+
+    .state-box {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .state-box h2 {
+      margin: 0 0 0.4rem;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .state-box p {
+      margin: 0 auto;
+      max-width: 48ch;
+      font-size: 0.9rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <div>
+          <h1>Dubai Radar</h1>
+          <p class="brand-meta" id="updated-meta">Loading latest scan…</p>
+        </div>
+      </div>
+      <button type="button" class="refresh-btn" id="refresh-btn" aria-label="Reload data">
+        ↻ Refresh
+      </button>
+    </div>
+  </header>
+
+  <main class="app">
+    <section class="stats-grid" aria-label="Radar summary">
+      <div class="stat-card">
+        <div class="stat-label">Jobs Tracked</div>
+        <div class="stat-value accent" id="stat-jobs">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Weekly / Event Pay</div>
+        <div class="stat-value green" id="stat-weekly">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Rooms Tracked</div>
+        <div class="stat-value accent" id="stat-rooms">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Clean Rooms</div>
+        <div class="stat-value green" id="stat-clean-rooms">0</div>
+      </div>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="Radar categories">
+      <button
+        type="button"
+        role="tab"
+        id="tab-jobs"
+        class="tab-btn"
+        aria-selected="true"
+        aria-controls="panel-jobs"
+      >
+        Jobs <span class="tab-count" id="count-jobs">0</span>
+      </button>
+      <button
+        type="button"
+        role="tab"
+        id="tab-rooms"
+        class="tab-btn"
+        aria-selected="false"
+        aria-controls="panel-rooms"
+        tabindex="-1"
+      >
+        Rooms <span class="tab-count" id="count-rooms">0</span>
+      </button>
+    </div>
+
+    <div class="controls">
+      <div class="controls-row">
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Search title, company, area, metro…"
+          aria-label="Filter listings"
+        >
+        <select id="sort-select" class="sort-select" aria-label="Sort listings">
+          <option value="score">Sort: Top Score</option>
+          <option value="newest">Sort: Newest First</option>
+          <option value="rent-asc" id="opt-rent-asc" hidden>Sort: Lowest Rent</option>
+        </select>
+      </div>
+      <div class="chips" id="filter-chips" role="group" aria-label="Quick filters"></div>
+    </div>
+
+    <section id="panel-jobs" role="tabpanel" aria-labelledby="tab-jobs">
+      <div class="cards" id="jobs-list"></div>
+    </section>
+
+    <section id="panel-rooms" role="tabpanel" aria-labelledby="tab-rooms" class="hidden">
+      <div class="cards" id="rooms-list"></div>
+    </section>
+
+    <div id="status-box" class="state-box hidden" role="status" aria-live="polite"></div>
+  </main>
+
+  <script>
+    (() => {
+      const state = {
+        activeTab: "jobs",
+        filter: "all",
+        query: "",
+        sort: "score",
+        data: { updated_at: null, jobs: [], rooms: [] },
+        loading: false,
+        error: null,
+      };
+
+      const FILTERS = {
+        jobs: [
+          { id: "all", label: "All Jobs" },
+          { id: "weekly", label: "Weekly / Per-Event" },
+          { id: "tech", label: "Tech (Python/Flutter/AI/IT)" },
+          { id: "events", label: "Hospitality / Events" },
+          { id: "clean", label: "No Red Flags" },
+        ],
+        rooms: [
+          { id: "all", label: "All Rooms" },
+          { id: "budget", label: "≤ 1,500 AED" },
+          { id: "bills", label: "Bills Included" },
+          { id: "private", label: "Private Room" },
+          { id: "clean", label: "No Red Flags" },
+        ],
+      };
+
+      const els = {
+        updatedMeta: document.getElementById("updated-meta"),
+        refreshBtn: document.getElementById("refresh-btn"),
+        statJobs: document.getElementById("stat-jobs"),
+        statWeekly: document.getElementById("stat-weekly"),
+        statRooms: document.getElementById("stat-rooms"),
+        statCleanRooms: document.getElementById("stat-clean-rooms"),
+        countJobs: document.getElementById("count-jobs"),
+        countRooms: document.getElementById("count-rooms"),
+        tabJobs: document.getElementById("tab-jobs"),
+        tabRooms: document.getElementById("tab-rooms"),
+        panelJobs: document.getElementById("panel-jobs"),
+        panelRooms: document.getElementById("panel-rooms"),
+        jobsList: document.getElementById("jobs-list"),
+        roomsList: document.getElementById("rooms-list"),
+        searchInput: document.getElementById("search-input"),
+        sortSelect: document.getElementById("sort-select"),
+        optRentAsc: document.getElementById("opt-rent-asc"),
+        filterChips: document.getElementById("filter-chips"),
+        statusBox: document.getElementById("status-box"),
+      };
+
+      function safeHttpUrl(raw) {
+        if (!raw || typeof raw !== "string") return null;
+        try {
+          const parsed = new URL(raw.trim());
+          return parsed.protocol === "https:" || parsed.protocol === "http:"
+            ? parsed.href
+            : null;
+        } catch {
+          return null;
+        }
+      }
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      function badge(text, variant = "") {
+        return el("span", variant ? `badge ${variant}` : "badge", text);
+      }
+
+      function formatUpdatedAt(iso) {
+        if (!iso) return "Waiting for first scheduled scan";
+        const parsed = new Date(iso);
+        if (Number.isNaN(parsed.getTime())) return `Updated: ${iso}`;
+        try {
+          const fmt = new Intl.DateTimeFormat(undefined, {
+            dateStyle: "medium",
+            timeStyle: "short",
+          });
+          return `Updated ${fmt.format(parsed)}`;
+        } catch {
+          return `Updated ${parsed.toLocaleString()}`;
+        }
+      }
+
+      function isWeeklyJob(job) {
+        const cadence = String(job.pay_cadence || "").toLowerCase();
+        return cadence === "weekly" || cadence === "per-event" || cadence === "bi-weekly";
+      }
+
+      function renderFilterChips() {
+        els.filterChips.replaceChildren();
+        for (const f of FILTERS[state.activeTab]) {
+          const btn = el("button", "chip", f.label);
+          btn.type = "button";
+          btn.setAttribute("aria-pressed", String(state.filter === f.id));
+          btn.addEventListener("click", () => {
+            state.filter = f.id;
+            renderFilterChips();
+            renderActiveList();
+          });
+          els.filterChips.appendChild(btn);
+        }
+      }
+
+      function renderStats() {
+        const jobs = state.data.jobs || [];
+        const rooms = state.data.rooms || [];
+        const weeklyCount = jobs.filter(isWeeklyJob).length;
+        const cleanRooms = rooms.filter(
+          (r) => !(Array.isArray(r.red_flags) && r.red_flags.length > 0)
+        ).length;
+
+        els.statJobs.textContent = String(jobs.length);
+        els.statWeekly.textContent = String(weeklyCount);
+        els.statRooms.textContent = String(rooms.length);
+        els.statCleanRooms.textContent = String(cleanRooms);
+        els.countJobs.textContent = String(jobs.length);
+        els.countRooms.textContent = String(rooms.length);
+        els.updatedMeta.textContent = formatUpdatedAt(state.data.updated_at);
+      }
+
+      function buildJobCard(job) {
+        const flags = Array.isArray(job.red_flags) ? job.red_flags.filter(Boolean) : [];
+        const card = el("article", flags.length ? "card has-flags" : "card");
+
+        const header = el("div", "card-header");
+        const titleWrap = el("div");
+        titleWrap.appendChild(el("h2", "card-title", job.title || "Untitled Role"));
+        const subParts = [job.company, job.source].filter(Boolean);
+        titleWrap.appendChild(el("p", "card-subtitle", subParts.join(" · ") || "Dubai / Remote"));
+
+        const scoreVal = Number.isFinite(Number(job.score)) ? Number(job.score) : 0;
+        const scoreTier = scoreVal >= 80 ? "high" : scoreVal >= 60 ? "mid" : "";
+        header.appendChild(titleWrap);
+        header.appendChild(el("span", `score-pill ${scoreTier}`.trim(), `${scoreVal}/100`));
+        card.appendChild(header);
+
+        const priceLine = el("div", "price-line");
+        priceLine.appendChild(el("span", "price-main", job.pay_aed || "Pay unspecified"));
+        card.appendChild(priceLine);
+
+        const badges = el("div", "badges");
+        if (job.category) badges.appendChild(badge(job.category, "accent"));
+        const cadence = String(job.pay_cadence || "unspecified").toLowerCase();
+        if (cadence === "weekly" || cadence === "per-event") {
+          badges.appendChild(badge(`⚡ ${cadence.replace("-", " ")} pay`, "green"));
+        } else if (cadence === "bi-weekly") {
+          badges.appendChild(badge("Bi-weekly pay", "purple"));
+        } else {
+          badges.appendChild(badge(`Cadence: ${cadence}`, "amber"));
+        }
+        card.appendChild(badges);
+
+        const meta = el("ul", "meta-list");
+        if (job.schedule) {
+          const li = el("li");
+          li.appendChild(el("strong", "", "Schedule: "));
+          li.appendChild(document.createTextNode(job.schedule));
+          meta.appendChild(li);
+        }
+        if (meta.childElementCount) card.appendChild(meta);
+
+        if (job.notes) {
+          card.appendChild(el("p", "notes", job.notes));
+        }
+
+        if (flags.length) {
+          const flagBox = el("div", "flags-box");
+          for (const flag of flags) {
+            flagBox.appendChild(badge(`⚑ ${flag}`, "red"));
+          }
+          card.appendChild(flagBox);
+        }
+
+        const footer = el("div", "card-footer");
+        footer.appendChild(
+          el("span", "seen-date", job.first_seen ? `Seen ${job.first_seen}` : "")
+        );
+
+        const href = safeHttpUrl(job.url);
+        const cta = el("a", href ? "cta-link" : "cta-link disabled", href ? "Apply / View ↗" : "No Direct Link");
+        if (href) {
+          cta.href = href;
+          cta.target = "_blank";
+          cta.rel = "noopener noreferrer";
+        }
+        footer.appendChild(cta);
+        card.appendChild(footer);
+
+        return card;
+      }
+
+      function buildRoomCard(room) {
+        const flags = Array.isArray(room.red_flags) ? room.red_flags.filter(Boolean) : [];
+        const card = el("article", flags.length ? "card has-flags" : "card");
+
+        const header = el("div", "card-header");
+        const titleWrap = el("div");
+        titleWrap.appendChild(el("h2", "card-title", room.title || room.area || "Dubai Room"));
+        const subParts = [room.area, room.source].filter(Boolean);
+        titleWrap.appendChild(el("p", "card-subtitle", subParts.join(" · ") || "Dubai"));
+
+        const scoreVal = Number.isFinite(Number(room.score)) ? Number(room.score) : 0;
+        const scoreTier = scoreVal >= 80 ? "high" : scoreVal >= 60 ? "mid" : "";
+        header.appendChild(titleWrap);
+        header.appendChild(el("span", `score-pill ${scoreTier}`.trim(), `${scoreVal}/100`));
+        card.appendChild(header);
+
+        const priceLine = el("div", "price-line");
+        const rentNum = Number(room.rent_aed);
+        const rentText = Number.isFinite(rentNum) && rentNum > 0
+          ? `${rentNum.toLocaleString()} AED/mo`
+          : "Rent unspecified";
+        priceLine.appendChild(el("span", "price-main", rentText));
+        if (room.previous_rent_aed) {
+          priceLine.appendChild(
+            el("span", "price-old", `${Number(room.previous_rent_aed).toLocaleString()} AED`)
+          );
+          priceLine.appendChild(badge("↓ Price Drop", "green"));
+        }
+        card.appendChild(priceLine);
+
+        const badges = el("div", "badges");
+        const typeLabel =
+          room.room_type === "private_room" ? "Private Room" : "Closed Partition";
+        badges.appendChild(badge(typeLabel, room.room_type === "private_room" ? "purple" : "accent"));
+        badges.appendChild(
+          room.bills_included
+            ? badge("✓ Bills Included", "green")
+            : badge("⚠ Check Bills", "amber")
+        );
+        if (!flags.length) {
+          badges.appendChild(badge("✓ No Red Flags", "green"));
+        }
+        card.appendChild(badges);
+
+        const meta = el("ul", "meta-list");
+        const metroLi = el("li");
+        metroLi.appendChild(el("strong", "", "Metro: "));
+        const walkText =
+          room.walk_mins !== null && room.walk_mins !== undefined
+            ? ` (~${room.walk_mins} min walk)`
+            : "";
+        metroLi.appendChild(
+          document.createTextNode(`${room.nearest_metro || "Check station"}${walkText}`)
+        );
+        meta.appendChild(metroLi);
+
+        const costLi = el("li");
+        costLi.appendChild(el("strong", "", "Deposit / Comm.: "));
+        costLi.appendChild(
+          document.createTextNode(
+            `${room.deposit_aed || "unspecified"} · Comm: ${room.commission_aed || "unspecified"}`
+          )
+        );
+        meta.appendChild(costLi);
+        card.appendChild(meta);
+
+        if (room.notes) {
+          card.appendChild(el("p", "notes", room.notes));
+        }
+
+        if (flags.length) {
+          const flagBox = el("div", "flags-box");
+          for (const flag of flags) {
+            flagBox.appendChild(badge(`⚑ ${flag}`, "red"));
+          }
+          card.appendChild(flagBox);
+        }
+
+        const footer = el("div", "card-footer");
+        footer.appendChild(
+          el("span", "seen-date", room.first_seen ? `Seen ${room.first_seen}` : "")
+        );
+
+        const href = safeHttpUrl(room.url);
+        const cta = el("a", href ? "cta-link" : "cta-link disabled", href ? "Open Listing ↗" : "No Direct Link");
+        if (href) {
+          cta.href = href;
+          cta.target = "_blank";
+          cta.rel = "noopener noreferrer";
+        }
+        footer.appendChild(cta);
+        card.appendChild(footer);
+
+        return card;
+      }
+
+      function filterAndSortJobs(jobs) {
+        const q = state.query.trim().toLowerCase();
+        const filtered = jobs.filter((job) => {
+          const cat = String(job.category || "").toLowerCase();
+          const flags = Array.isArray(job.red_flags) ? job.red_flags.filter(Boolean) : [];
+          if (state.filter === "weekly" && !isWeeklyJob(job)) return false;
+          if (
+            state.filter === "tech" &&
+            !/(python|flutter|ai|it|tech|dev|support)/.test(cat)
+          ) {
+            return false;
+          }
+          if (
+            state.filter === "events" &&
+            !/(hospitality|event|promo|usher)/.test(cat)
+          ) {
+            return false;
+          }
+          if (state.filter === "clean" && flags.length > 0) return false;
+
+          if (!q) return true;
+          const haystack = [
+            job.title,
+            job.company,
+            job.category,
+            job.pay_aed,
+            job.pay_cadence,
+            job.schedule,
+            job.source,
+            job.notes,
+            ...flags,
+          ]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
+          return haystack.includes(q);
+        });
+
+        return filtered.sort((a, b) => {
+          if (state.sort === "newest") {
+            return (
+              String(b.first_seen || "").localeCompare(String(a.first_seen || "")) ||
+              Number(b.score || 0) - Number(a.score || 0)
+            );
+          }
+          return (
+            Number(b.score || 0) - Number(a.score || 0) ||
+            String(b.first_seen || "").localeCompare(String(a.first_seen || ""))
+          );
+        });
+      }
+
+      function filterAndSortRooms(rooms) {
+        const q = state.query.trim().toLowerCase();
+        const filtered = rooms.filter((room) => {
+          const flags = Array.isArray(room.red_flags) ? room.red_flags.filter(Boolean) : [];
+          const rent = Number(room.rent_aed || 0);
+          if (state.filter === "budget" && !(rent > 0 && rent <= 1500)) return false;
+          if (state.filter === "bills" && !room.bills_included) return false;
+          if (state.filter === "private" && room.room_type !== "private_room") return false;
+          if (state.filter === "clean" && flags.length > 0) return false;
+
+          if (!q) return true;
+          const haystack = [
+            room.title,
+            room.area,
+            room.nearest_metro,
+            room.room_type,
+            room.deposit_aed,
+            room.commission_aed,
+            room.source,
+            room.notes,
+            ...flags,
+          ]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
+          return haystack.includes(q);
+        });
+
+        return filtered.sort((a, b) => {
+          if (state.sort === "rent-asc") {
+            const ra = Number(a.rent_aed) || 999999;
+            const rb = Number(b.rent_aed) || 999999;
+            return ra - rb || Number(b.score || 0) - Number(a.score || 0);
+          }
+          if (state.sort === "newest") {
+            return (
+              String(b.first_seen || "").localeCompare(String(a.first_seen || "")) ||
+              Number(b.score || 0) - Number(a.score || 0)
+            );
+          }
+          return (
+            Number(b.score || 0) - Number(a.score || 0) ||
+            String(b.first_seen || "").localeCompare(String(a.first_seen || ""))
+          );
+        });
+      }
+
+      function showStatus(title, message) {
+        els.statusBox.replaceChildren(el("h2", "", title), el("p", "", message));
+        els.statusBox.classList.remove("hidden");
+      }
+
+      function hideStatus() {
+        els.statusBox.classList.add("hidden");
+      }
+
+      function renderActiveList() {
+        if (state.error) {
+          els.jobsList.replaceChildren();
+          els.roomsList.replaceChildren();
+          showStatus("Could not load data/state.json", state.error);
+          return;
+        }
+
+        const isJobs = state.activeTab === "jobs";
+        const sourceItems = isJobs ? state.data.jobs : state.data.rooms;
+        const items = isJobs
+          ? filterAndSortJobs(sourceItems)
+          : filterAndSortRooms(sourceItems);
+        const target = isJobs ? els.jobsList : els.roomsList;
+        target.replaceChildren();
+
+        if (!sourceItems.length) {
+          showStatus(
+            isJobs ? "No jobs scanned yet" : "No rooms scanned yet",
+            "Trigger the Daily Dubai Radar GitHub Action (Actions → Daily Dubai Radar → Run workflow) or wait for the 08:00 AM Dubai scheduled run."
+          );
+          return;
+        }
+
+        if (!items.length) {
+          showStatus(
+            "No matches for current filters",
+            "Clear your search text or switch back to the All filter to view all tracked listings."
+          );
+          return;
+        }
+
+        hideStatus();
+        const frag = document.createDocumentFragment();
+        for (const item of items) {
+          frag.appendChild(isJobs ? buildJobCard(item) : buildRoomCard(item));
+        }
+        target.appendChild(frag);
+      }
+
+      function switchTab(nextTab) {
+        state.activeTab = nextTab;
+        state.filter = "all";
+        if (nextTab === "jobs" && state.sort === "rent-asc") {
+          state.sort = "score";
+          els.sortSelect.value = "score";
+        }
+        const isJobs = nextTab === "jobs";
+        els.optRentAsc.hidden = isJobs;
+
+        els.tabJobs.setAttribute("aria-selected", String(isJobs));
+        els.tabJobs.tabIndex = isJobs ? 0 : -1;
+        els.tabRooms.setAttribute("aria-selected", String(!isJobs));
+        els.tabRooms.tabIndex = isJobs ? -1 : 0;
+
+        els.panelJobs.classList.toggle("hidden", !isJobs);
+        els.panelRooms.classList.toggle("hidden", isJobs);
+
+        renderFilterChips();
+        renderActiveList();
+      }
+
+      async function loadState() {
+        if (state.loading) return;
+        state.loading = true;
+        state.error = null;
+        els.refreshBtn.disabled = true;
+        els.refreshBtn.textContent = "↻ Loading…";
+
+        try {
+          const url = `./data/state.json?t=${Date.now()}`;
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status} fetching data/state.json`);
+          }
+          const json = await res.json();
+          state.data = {
+            updated_at: json.updated_at || null,
+            jobs: Array.isArray(json.jobs) ? json.jobs : [],
+            rooms: Array.isArray(json.rooms) ? json.rooms : [],
+          };
+        } catch (err) {
+          state.error = `${err.message}. If opening index.html directly via file://, serve it over GitHub Pages or a local HTTP server.`;
+        } finally {
+          state.loading = false;
+          els.refreshBtn.disabled = false;
+          els.refreshBtn.textContent = "↻ Refresh";
+          renderStats();
+          renderActiveList();
+        }
+      }
+
+      els.tabJobs.addEventListener("click", () => switchTab("jobs"));
+      els.tabRooms.addEventListener("click", () => switchTab("rooms"));
+      [els.tabJobs, els.tabRooms].forEach((tab) => {
+        tab.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            e.preventDefault();
+            const next = state.activeTab === "jobs" ? "rooms" : "jobs";
+            switchTab(next);
+            (next === "jobs" ? els.tabJobs : els.tabRooms).focus();
+          }
+        });
+      });
+
+      els.searchInput.addEventListener("input", (e) => {
+        state.query = e.target.value;
+        renderActiveList();
+      });
+
+      els.sortSelect.addEventListener("change", (e) => {
+        state.sort = e.target.value;
+        renderActiveList();
+      });
+
+      els.refreshBtn.addEventListener("click", loadState);
+
+      renderFilterChips();
+      loadState();
+    })();
+  </script>
+</body>
+</html>
