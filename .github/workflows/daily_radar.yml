@@ -1,6 +1,9 @@
 name: Daily Dubai Radar
 
 on:
+  push:
+    branches:
+      - main
   schedule:
     # 04:00 UTC = 08:00 AM Dubai (GST / UTC+4)
     - cron: "0 4 * * *"
@@ -18,6 +21,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: daily-dubai-radar
@@ -25,6 +30,7 @@ concurrency:
 
 jobs:
   radar:
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -69,3 +75,30 @@ jobs:
           git commit -m "chore(radar): update Dubai radar state (${TODAY})"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
+
+  deploy:
+    needs: radar
+    if: always() && (needs.radar.result == 'success' || (github.event_name == 'push' && needs.radar.result == 'skipped'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
