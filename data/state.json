@@ -1,4 +1,389 @@
 {
-  "jobs": [],
-  "rooms": []
+  "jobs": [
+    {
+      "id": "job-20261225-botdigit-inc-rag-document-intelligen",
+      "title": "RAG & Document Intelligence Freelancer (Python, LangChain)",
+      "company": "BotDigit Inc.",
+      "category": "AI",
+      "pay_aed": "Undisclosed (milestone-based freelance)",
+      "pay_cadence": "unspecified",
+      "schedule": "Freelance / project-based, Dubai",
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG4eAh0fQsJINRcPrJF1K6f0bTx-0eW14InT4x6yCw6twHnLIvp5QYWQstzEU9dSlg4RLnavHaEegabWOpKml7qIVlds4AQo_XtmkbQKmzR1arKG98OOtj8KpPx06BwCw==",
+      "source": "Jooble",
+      "first_seen": "2026-12-25",
+      "score": 84,
+      "status": "new",
+      "notes": "Fresh posting (2 days ago) for a Python/LangChain RAG freelancer in Dubai with clear milestones. Strong AI and Python track fit; confirm rate and milestone payout schedule on application.",
+      "red_flags": [
+        "Pay rate and exact payout cadence undisclosed in snippet"
+      ]
+    },
+    {
+      "id": "job-20261225-opentrain-ai-quantum-computing-resea",
+      "title": "Quantum Computing Researcher (Python) - AI Training",
+      "company": "OpenTrain AI",
+      "category": "Python",
+      "pay_aed": "$104/hr equivalent (~382 AED/hr, per task)",
+      "pay_cadence": "per-event",
+      "schedule": "100% remote, flexible async hours (UAE eligible)",
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFnlb4ZJF_apN1D6wE_xEE9BuIID2dySwx618aBGlHVrUHibyhz1x0zQ-gLaCGmwWOrf-vJrsOhemBqPRQbia32LyHZ4UkOOFGpGEG613mf46iZiLyJSqHjqv9Q2vQrB-uSA69GSnbvEvVpBANh2a8=",
+      "source": "OpenTrain AI",
+      "first_seen": "2026-12-25",
+      "score": 83,
+      "status": "new",
+      "notes": "Posted Dec 24, 2026; 100% remote and open to UAE applicants with per-task payouts well above target. Requires strong Python and research-level quantum computing background.",
+      "red_flags": [
+        "Specialized domain requirement (quantum computing research in Python)",
+        "Per-task volume may vary"
+      ]
+    },
+    {
+      "id": "job-20261225-behind-socials-photoshoot-assistant",
+      "title": "Photoshoot Assistant (Short-Term Event / Production)",
+      "company": "Behind Socials",
+      "category": "Hospitality/Events",
+      "pay_aed": "400 AED/day",
+      "pay_cadence": "per-event",
+      "schedule": "Short-term day-rate shifts across Dubai",
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHt9bzRCd7A_JI6-evUiW5ZxFLHcofE-OUJD1LLayK8c2OhNlTahuRAmcS1wAwRfU6CEfsK1nkQ5Mo8HR1fnfeZK1_A3ZPiaqAJ3uXkYX5l4OoClBradIcFTx8gRCBfMqoMGHuNlEp_9OGPc5vR6lInxg==",
+      "source": "Indeed UAE",
+      "first_seen": "2026-12-25",
+      "score": 80,
+      "status": "new",
+      "notes": "Transparent 400 AED/day rate paid per day worked across Dubai shoot locations. Great short-term rate, though specific December dates may already be filled or wrapping up.",
+      "red_flags": [
+        "Check availability for upcoming shoots as listed dates were Dec 20-22, 2026"
+      ]
+    },
+    {
+      "id": "job-20261225-red-frame-productions-event-podium-p",
+      "title": "Event / Podium Promoter (18-Day December Campaign)",
+      "company": "red frame productions",
+      "category": "Hospitality/Events",
+      "pay_aed": "3,000 AED (for 18-day campaign)",
+      "pay_cadence": "per-event",
+      "schedule": "Temporary / contract (18 consecutive days)",
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHsutSi3_PQ9T7StTc6e4yfp0lqv3Cy2Wnmxtjnkgvr-cd5r29-lp3RDueudA1NQg11-iRs-7qIwhatfG5e-CXlYqGPknLVS9gzT0gCPKIOveOCIWucoJQzAitiSTRyIG6sxYPuPLe211EXdpFObg==",
+      "source": "Indeed UAE",
+      "first_seen": "2026-12-25",
+      "score": 77,
+      "status": "new",
+      "notes": "Clear campaign payout of 3,000 AED exceeding target compensation. Requires committing to the 18-day run; verify remaining dates or upcoming January campaigns.",
+      "red_flags": [
+        "Consecutive-day commitment during campaign window"
+      ]
+    },
+    {
+      "id": "job-20261225-ascencia-training-and-consultancy-se",
+      "title": "Part-Time AI Trainer (Generative AI & Automation)",
+      "company": "Ascencia Training and Consultancy Services FZE",
+      "category": "AI",
+      "pay_aed": "Undisclosed (part-time)",
+      "pay_cadence": "unspecified",
+      "schedule": "Part-time, Remote / UAE",
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGd-Y1NERXl5L7zrq-CiOmanURFyQM__kP7LfsOrRV2lmp61Y9VswRwFmrX2zhrWdPhPv8svClWD8EG_B0kiRzFoSFXRd8WvakI4J9OTFOsKgCvB5nJECt9aUmFcHd-z7BquRa7gpzHCK9Sbuc=",
+      "source": "Indeed UAE",
+      "first_seen": "2026-12-25",
+      "score": 76,
+      "status": "new",
+      "notes": "Named UAE training consultancy hiring part-time remote trainers for generative AI, prompt engineering, and automation tools. Strong schedule flexibility and AI track fit.",
+      "red_flags": [
+        "Pay rate and payout cadence not disclosed in snippet"
+      ]
+    },
+    {
+      "id": "job-20261225-beauty-bridge-event-freelance-hyperm",
+      "title": "Freelance Hypermarket Promoters",
+      "company": "Beauty Bridge Event",
+      "category": "Hospitality/Events",
+      "pay_aed": "Up to 3,000-3,500 AED/month",
+      "pay_cadence": "unspecified",
+      "schedule": "Freelance event/retail shifts, Dubai",
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGJOlMOsh3bb8CQwojUy_NefMMYXEPxht-GpDG3Q2DHfGDuGXIYz6wWFkC6zs4uxFpuTk25I8FOv160xKokFtaFpEo_1u7qpUAPxjsnYmJjafOfG2JaO3r_naBeojYRT232pIlTMpEESmPdNADCbkYUuZeD",
+      "source": "Indeed UAE",
+      "first_seen": "2026-12-25",
+      "score": 75,
+      "status": "new",
+      "notes": "Meets compensation target with up to 3,000 AED (general) or 3,500 AED (retail sales experience). Requires own valid UAE residence visa.",
+      "red_flags": [
+        "Must hold own valid UAE residence visa",
+        "Payout cadence undisclosed"
+      ]
+    },
+    {
+      "id": "job-20261225-summitnext-part-time-mobile-app-qc-t",
+      "title": "Part-Time Mobile App QC Tester (UAE-Based)",
+      "company": "SummitNext",
+      "category": "Flutter",
+      "pay_aed": "Undisclosed (part-time)",
+      "pay_cadence": "unspecified",
+      "schedule": "Remote / part-time, UAE-based",
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHaW7G5l3Ge7L10oaoNeNn0_BIiy4rH7gPCA1Ouu3YVM3eByej-eZHxamoMGaWmIeRbqd_UOxa0WssZVQuQJAQ2tDAiOPrqLTtocIyC2vhtxjWx8wHbHNYbdfo4aRDpkFU7QFrG8b0IP2ny5K6NotzTAoFCGkGdI17CDanT",
+      "source": "Jobgether",
+      "first_seen": "2026-12-25",
+      "score": 73,
+      "status": "new",
+      "notes": "Part-time UAE-based mobile app QC testing role surfaced under remote Flutter listings. Good flexible entry point for mobile devs; confirm pay and exact hours.",
+      "red_flags": [
+        "Pay rate and cadence undisclosed"
+      ]
+    },
+    {
+      "id": "job-20261225-talent-bridge-hr-consultancy-dubai-a",
+      "title": "AI Automation Expert & Engineer (Remote)",
+      "company": "Talent Bridge HR Consultancy Dubai",
+      "category": "AI",
+      "pay_aed": "Undisclosed",
+      "pay_cadence": "unspecified",
+      "schedule": "Remote, Full-Time / Part-Time / Contract",
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE0Ey84DO71KXcmB1vxY-sErGyYjCezcmOviahBdPMJMKLbRD4GxbYskGoA1nIcu4vMNrTr4yUvsWCHU7yydCSvl0cherBQ7xU1yGqzGDoNuDlfbE7jfzTstoTRmlKpzRAl4QBllPr4l0bHlXbPk0vLFVbzPV2Cf_vFgaNNk_YyP_i2YTXDZlxCG0=",
+      "source": "Talent Bridge HR Consultancy",
+      "first_seen": "2026-12-25",
+      "score": 72,
+      "status": "new",
+      "notes": "Direct consultancy listing accepting remote part-time/contract applicants for n8n, Make, Zapier, and LLM chatbot workflows. Verify current hiring status since cross-posted older on Jobgether.",
+      "red_flags": [
+        "Pay undisclosed",
+        "Cross-posting noted as 30+ days old on Jobgether"
+      ]
+    },
+    {
+      "id": "job-20261225-dip-d-part-time-event-kitchen-staff",
+      "title": "Part-Time Event Kitchen Staff",
+      "company": "DIP'D",
+      "category": "Hospitality/Events",
+      "pay_aed": "110-130 AED/day",
+      "pay_cadence": "per-event",
+      "schedule": "Part-time / event-based shifts across Dubai",
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGHTUN1IFg18HSQAG33o2p2Qeuu8ZilrWUZ3wVr1O00XGNY7AaJzRtkJ_HW_NhgN40qm5gRXR0zzl4aBxte3gQTIAJtX9IHPFxWA9XfTAO_jx7xiEqeXu6FW4DdW3hA25zwluyYsAOoJPO2k-9FJl7MmC_mjXjJhqgHozA=",
+      "source": "Indeed UAE",
+      "first_seen": "2026-12-25",
+      "score": 71,
+      "status": "new",
+      "notes": "Clear daily rate of 110-130 AED/day across Dubai venues (Marina, Motor City, Business Bay). Working 13-15 shifts/month reaches the 1,500+ AED target.",
+      "red_flags": [
+        "Lower per-day rate compared to front-of-house event roles"
+      ]
+    },
+    {
+      "id": "job-20261225-sesame-house-restaurant-waiter-food",
+      "title": "Waiter / Food Runner (Part-Time)",
+      "company": "Sesame House Restaurant",
+      "category": "Hospitality/Events",
+      "pay_aed": "100 AED/day",
+      "pay_cadence": "per-event",
+      "schedule": "Part-time shifts, DIFC Dubai",
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF7unNcKQZksBIMdOleWdPEhwJtA3BRVZE3NyEh38ccNFPq-Zm7TPheMNlDW_xD06J9izETlMhzbbR9TytZ0FVIjlKW0b8oLnLzdaZ9tXCvy3zKY51vN_b8HmkjyfQbLSnSyLMgJEymwe7SumgIIQ==",
+      "source": "Indeed UAE",
+      "first_seen": "2026-12-25",
+      "score": 68,
+      "status": "new",
+      "notes": "Accessible metro-adjacent DIFC location with transparent 100 AED/day rate. Requires valid own UAE residence visa and prior cafe/restaurant experience.",
+      "red_flags": [
+        "Must hold own valid UAE residence visa",
+        "Needs 15+ shifts/month to reach 1,500 AED"
+      ]
+    },
+    {
+      "id": "job-20261225-hadreen-event-staff-registration-ush",
+      "title": "Event Staff / Registration / Ushers (On-Demand Pool)",
+      "company": "Hadreen",
+      "category": "Hospitality/Events",
+      "pay_aed": "Shown per shift before accepting",
+      "pay_cadence": "per-event",
+      "schedule": "Self-selected event shifts (DWTC / Expo City Dubai)",
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFuLVLbb_cMTC7JcGVR8msfOCZDYzsEXsW7l0YbOVdI-GncZJ4C6eIIqrBaMm7OnFVmWiiKthpzZHLx_Ww2kzXbnPVIQnjhJDi0UY2mSw1E5nJkyAsX",
+      "source": "Hadreen",
+      "first_seen": "2026-12-25",
+      "score": 67,
+      "status": "new",
+      "notes": "Explicitly free to register with no fees; pay and shift times shown upfront before accepting assignments in Dubai. Good backup roster for upcoming exhibitions.",
+      "red_flags": [
+        "Pool registration does not guarantee immediate assignments"
+      ]
+    }
+  ],
+  "rooms": [
+    {
+      "id": "room-20261225-discovery-gardens-dubai-the-gardens",
+      "title": "Brand New Single Partition in Discovery Gardens (5 min to DG Metro)",
+      "room_type": "closed_partition",
+      "area": "Discovery Gardens, Dubai",
+      "nearest_metro": "The Gardens Metro Station (Red Line)",
+      "walk_mins": 5,
+      "rent_aed": 1500,
+      "bills_included": true,
+      "deposit_aed": "unspecified",
+      "commission_aed": "unspecified",
+      "red_flags": [
+        "Deposit amount and refund terms not stated in snippet",
+        "Commission/agent fee not stated"
+      ],
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHPSURqOpy7fEzmFImFU-giIi_Bmz-MxKEYCKUVGNbEdLeDVvutUs1Nf4w1WNMIEzx7N_JY33BbJlzC0DIR-UjI-v5CpLau13JBBT9OApyg9XGSZnvZKnZKZ5YhicgvabHN-GY3YPopdjzpPatrbG-ClqhxDPuflbQgK2THVPGKuqjldjqq_xbAze334A-2CVFlB_lcvbG0IfGccQ03oUV9NIlqM98CgSkt6lp4",
+      "source": "dubizzle",
+      "first_seen": "2026-12-25",
+      "score": 86,
+      "status": "new",
+      "notes": "Ready-to-move single partition, 5 min walk to Gardens Metro, all bills included in 1,500 AED. Ask: Is it full-height with a lockable door and window? What is the exact deposit and is there any commission?"
+    },
+    {
+      "id": "room-20261225-discovery-gardens-dubai-the-gardens-2",
+      "title": "Private Fully Furnished Closed Partition – Discovery Gardens (All Bills Incl.)",
+      "room_type": "closed_partition",
+      "area": "Discovery Gardens, Dubai",
+      "nearest_metro": "The Gardens Metro Station (Red Line)",
+      "walk_mins": 8,
+      "rent_aed": 1500,
+      "bills_included": true,
+      "deposit_aed": "unspecified",
+      "commission_aed": "unspecified",
+      "red_flags": [
+        "Deposit and commission terms unspecified",
+        "Confirm exact walking distance to metro station"
+      ],
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFg8Rl9rECzvnQy52F6rZUVX1mSwIF8UeVZ9x_9IspEfZpGoHPbo47sRmupG13LACVbWndsscHRCGQML-4P8HlYxLnJyfiy9-NchvX2AlyCInL-wUf5PdyRugydG5PU2Cg9og==",
+      "source": "Qozey",
+      "first_seen": "2026-12-25",
+      "score": 85,
+      "status": "new",
+      "notes": "Private closed partition with high-speed Wi-Fi, DEWA, utilities included, 2 clean bathrooms, daily cleaning, swimming pool access. Checked 6 days ago. Ask: Exact deposit refund policy and total occupants in flat."
+    },
+    {
+      "id": "room-20261225-al-nahda-dubai-stadium-metro-station",
+      "title": "Premium Window Partition for Male – Al Nahda (All Bills Included)",
+      "room_type": "closed_partition",
+      "area": "Al Nahda (Dubai)",
+      "nearest_metro": "Stadium Metro Station (Green Line)",
+      "walk_mins": 10,
+      "rent_aed": 1400,
+      "bills_included": true,
+      "deposit_aed": "unspecified",
+      "commission_aed": "unspecified",
+      "red_flags": [
+        "Male-only restriction",
+        "Deposit and commission unspecified",
+        "Verify exact walking time to Stadium or Al Nahda Metro"
+      ],
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG7HgqF1J-lWXYSri_J-0vGRS7jRNSurKuggE2x7KVPcV57N9ywyRWsAKU7lhtR5ES2OTOUkq5ENxTcKPWL2P8A3Pni8d3V0pPVg-KhkK6BcKeLHpvcGllBeqU_emwsLFNhryFn4OMneiJSQ17yxjH-45WJjZ7o6H3YFH23lJEMA8UXv6e0LHo74xPeGwB-nglaI1-oaA-FtqSsCzAiXTWce0rVdEq4Ay6D_qJl",
+      "source": "dubizzle",
+      "first_seen": "2026-12-25",
+      "score": 83,
+      "status": "new",
+      "notes": "Verified user on dubizzle. Window partition, fully furnished, all bills included at 1,400 AED/mo. Ask: Is chiller/AC explicitly included alongside DEWA and Wi-Fi? Deposit amount?"
+    },
+    {
+      "id": "room-20261225-al-karama-dubai-adcb-metro-station-r",
+      "title": "VIP Partition Room Near Metro – Al Karama (1,700 AED All-In)",
+      "room_type": "closed_partition",
+      "area": "Al Karama, Dubai",
+      "nearest_metro": "ADCB Metro Station (Red Line)",
+      "walk_mins": 7,
+      "rent_aed": 1700,
+      "bills_included": true,
+      "deposit_aed": "unspecified",
+      "commission_aed": "unspecified",
+      "red_flags": [
+        "At hard ceiling of 1,700 AED/month",
+        "Deposit and commission unspecified"
+      ],
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFHrzxES5KE68PaYMLdxXfJYWZfwPyfkplORwPOHY1DFEvIFZ5WubaeXLevUuh-fjPq66ThSlB6cHsBAk6OFTF6LSCwCizz0jsDB7ra64tH5x8AFvzjobKCCGmsCBrMLga3IiiFJxkUCfIeVblRcnRKtMPNRUYzVwZbJquVd6rm-UzLP6Gb2RZuqJGvLN0fX3ws7JZwpJxOo9Ow8RqvTbcDW-wKwTMHw3xrEWzqehZJ",
+      "source": "dubizzle",
+      "first_seen": "2026-12-25",
+      "score": 78,
+      "status": "new",
+      "notes": "Includes DEWA, Wi-Fi, cleaning, cooking gas, centralized AC. Ask: Exact deposit, whether it is a closed door partition with window, and total tenants per bathroom."
+    },
+    {
+      "id": "room-20261225-barsha-heights-tecom-dubai-dubai-int",
+      "title": "Brand New Fully Furnished Partition Near DIC Metro – Barsha Heights",
+      "room_type": "closed_partition",
+      "area": "Barsha Heights (Tecom), Dubai",
+      "nearest_metro": "Dubai Internet City Metro Station (Red Line)",
+      "walk_mins": 8,
+      "rent_aed": 1400,
+      "bills_included": false,
+      "deposit_aed": "unspecified",
+      "commission_aed": "unspecified",
+      "red_flags": [
+        "Bills (DEWA/chiller/Wi-Fi) not explicitly confirmed in snippet",
+        "Deposit and commission unspecified"
+      ],
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQESnKHIxc4FzxhyjhSqoFnOTngCpgML54zt1MoL6kuWAwqZoVvl4TH3EpQijWrYyWDnqXt8KVcIT0MvvBBwfI62198nCNVJJ9HuV_HIN6VshPBwyRsUpoSOqEfB3mbgvrimU4Cx52ZgxvqnSAdXMI7xqV196Oh3Kh2d53G2dsMhusAdLy0afMsCFXK0gWQp0rnNbCkQLdq8Cnx834XGOhCYCKxJKzzT-8D_eMAXAQ==",
+      "source": "dubizzle",
+      "first_seen": "2026-12-25",
+      "score": 75,
+      "status": "price_drop",
+      "notes": "Verified user listing at 1,500 AED near DIC Metro. Ask: Are DEWA, chiller, and Wi-Fi all included in 1,500 AED or extra? Deposit and lockable door confirmation.",
+      "previous_rent_aed": 1500,
+      "price_drop_seen": "2026-12-25"
+    },
+    {
+      "id": "room-20261225-bur-dubai-dubai-burjuman-metro-stati",
+      "title": "Single Partition Near BurJuman Metro Exit 2 (1,500 AED/mo)",
+      "room_type": "closed_partition",
+      "area": "Bur Dubai, Dubai",
+      "nearest_metro": "BurJuman Metro Station (Red/Green Line)",
+      "walk_mins": 5,
+      "rent_aed": 1500,
+      "bills_included": false,
+      "deposit_aed": "unspecified",
+      "commission_aed": "unspecified",
+      "red_flags": [
+        "Bills inclusion not confirmed in snippet",
+        "Deposit and commission unspecified"
+      ],
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF2D8tzTsgRyyQtoIAbapRnOWOfIY6uX6imkg6hj75Pxy2R8snNOjdpyLofis0UMhusFhZCwfPDs-SiRNbsTuYSHGeoqP1eU570wWcKTsQCZ7tti3Jb71FoHJfd05AraBi0b2reVyYpwQulPWlCSXPcC_gg1cJ1Jf_n_5nH83T7U2bRnFb4Kcb3j1G3UpmWsBM6ja0UrUsv51jvq9RMGSxSyqIm1RAfBM3wQZ-UCmWdI2o=",
+      "source": "dubizzle",
+      "first_seen": "2026-12-25",
+      "score": 74,
+      "status": "new",
+      "notes": "Verified user listing right by BurJuman Exit 2 (interchange station). Ask: Confirm DEWA, chiller, and Wi-Fi are included with no extra charges."
+    },
+    {
+      "id": "room-20261225-baniyas-center-al-rigga-deira-dubai",
+      "title": "Partition Available Near Baniyas Metro (1,400 AED/mo)",
+      "room_type": "closed_partition",
+      "area": "Baniyas Center, Al Rigga, Deira, Dubai",
+      "nearest_metro": "Baniyas Square Metro Station (Green Line)",
+      "walk_mins": 5,
+      "rent_aed": 1400,
+      "bills_included": false,
+      "deposit_aed": "unspecified",
+      "commission_aed": "unspecified",
+      "red_flags": [
+        "Bills inclusion not stated in snippet",
+        "Deposit and commission unspecified"
+      ],
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEcWqsgRoip2kIIX97JyzOKWWJm4-Qrc_LtBBrl8VtP5YcPdZDtF6sj8SkfngB4aaWJJQyoTHGDGsL_Fxn3Rrlw2NtSQgjaL2dwrf6FA0rzTff5U93aE3Np71YFteBNmRKzEAhIty4vHQV7ZdM348nDoJsHPExizDLQqS4IySRviEJbXCYbTSGC9WVwQbPL3mzS31kUGcKaIUEYPKWqqT5jMFQIRushuavs8Hv2ug==",
+      "source": "dubizzle",
+      "first_seen": "2026-12-25",
+      "score": 72,
+      "status": "new",
+      "notes": "Verified user listing at 1,400 AED in Deira right by Baniyas Square Metro. Ask: Confirm DEWA, AC, and Wi-Fi are included and total occupants in flat."
+    },
+    {
+      "id": "room-20261225-al-nahda-2-dubai-al-nahda-metro-stat",
+      "title": "Closed Partition at Al Nahda 2 Near Zulekha Hospital (1,200 AED/mo)",
+      "room_type": "closed_partition",
+      "area": "Al Nahda 2, Dubai",
+      "nearest_metro": "Al Nahda Metro Station (Green Line)",
+      "walk_mins": 12,
+      "rent_aed": 1200,
+      "bills_included": false,
+      "deposit_aed": "unspecified",
+      "commission_aed": "unspecified",
+      "red_flags": [
+        "Bills inclusion not confirmed in snippet",
+        "Deposit and commission unspecified",
+        "Walk to metro may be 12-15+ mins depending on exact building"
+      ],
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFhnRuKfq7dOjJnquE2DqRtBzN3XJyxUBd7eFxV5BYbTaSBbM_seVyWkd6kgKpeVIJuCw8l_ZivAeoN5d7dh3tYt6Giwp16MIpBWZKl6QkrBzSXl3FvdRb5W_fIuOo74a7k5WY1K00b_38bAuqFkN8PGYPf1v7uT3hyqCwKRKSGIkRCEjd0pdD9fvIaHOO6Fiif0u-8rRmt3TlCBECEBGPuUdQK9mS5jn89OUMb6IAA",
+      "source": "dubizzle",
+      "first_seen": "2026-12-25",
+      "score": 71,
+      "status": "new",
+      "notes": "Verified user listing. Low headline rent of 1,200 AED/mo for a closed partition. Ask: Are DEWA, chiller, and Wi-Fi included, or extra? Exact building pin for metro walk time?"
+    }
+  ],
+  "updated_at": "2026-12-25T13:47:31+04:00"
 }
