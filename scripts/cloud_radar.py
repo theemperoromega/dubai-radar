@@ -40,7 +40,7 @@ TELEGRAM_MAX_MESSAGE_LEN = 4000
 MAX_RESULTS_PER_SCOUT = 12
 MAX_EXISTING_HINTS = 80
 JSEARCH_ENDPOINT = "https://api.openwebninja.com/jsearch/search-v2"
-JSEARCH_TIMEOUT_SECONDS = 20
+JSEARCH_TIMEOUT_SECONDS = 60
 MAX_JOBS_PER_TRACK = 12
 MAX_JOBS_FOR_EVAL = 24
 MAX_JOB_DESCRIPTION_CHARS = 2500
@@ -1080,9 +1080,25 @@ def fetch_jsearch_query(
         raise RuntimeError(f"JSearch request failed: {safe_err}") from None
 
     data = payload.get("data") if isinstance(payload, dict) else None
-    if not isinstance(data, list):
-        raise RuntimeError("Unexpected JSearch response shape (missing `data` list).")
-    return [item for item in data if isinstance(item, dict)]
+    if isinstance(data, dict) and isinstance(data.get("jobs"), list):
+        jobs = data["jobs"]
+    elif isinstance(data, list):
+        jobs = data
+    else:
+        payload_keys = (
+            list(payload.keys()) if isinstance(payload, dict) else type(payload).__name__
+        )
+        data_keys = list(data.keys()) if isinstance(data, dict) else None
+        key_info = f"payload_keys={payload_keys}"
+        if data_keys is not None:
+            key_info += f", data_keys={data_keys}"
+        print(
+            f"[warn] Unexpected JSearch response shape ({key_info}).",
+            file=sys.stderr,
+            flush=True,
+        )
+        raise RuntimeError(f"Unexpected JSearch response shape ({key_info}).")
+    return [item for item in jobs if isinstance(item, dict)]
 
 
 def normalize_jsearch_record(raw: dict[str, Any], track: str) -> dict[str, Any] | None:
