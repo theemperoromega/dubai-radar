@@ -1042,13 +1042,14 @@ def fetch_jsearch_query(
     timeout_seconds: int = JSEARCH_TIMEOUT_SECONDS,
 ) -> list[dict[str, Any]]:
     """Run one JSearch v2 GET request via stdlib urllib.request."""
+    clean_key = (api_key or "").strip()
     url = f"{JSEARCH_ENDPOINT}?{urlencode(params)}"
     req = Request(
         url,
         headers={
-            "x-api-key": api_key,
+            "x-api-key": clean_key,
             "Accept": "application/json",
-            "User-Agent": "dubai-radar/1.0",
+            "User-Agent": "Mozilla/5.0 (compatible; DubaiRadar/1.0)",
         },
         method="GET",
     )
@@ -1056,8 +1057,26 @@ def fetch_jsearch_query(
         with urlopen(req, timeout=timeout_seconds) as resp:
             body = resp.read().decode("utf-8", errors="replace")
             payload = json.loads(body) if body else {}
-    except (HTTPError, URLError, OSError, ValueError) as exc:
-        safe_err = str(exc).replace(api_key, "***")
+    except HTTPError as err:
+        err_body = ""
+        try:
+            err_body = err.read().decode("utf-8", errors="replace")[:300]
+        except Exception:
+            pass
+        if clean_key:
+            err_body = err_body.replace(clean_key, "***")
+        safe_err = str(err).replace(clean_key, "***") if clean_key else str(err)
+        if err_body:
+            print(
+                f"[warn] JSearch HTTP {err.code} response body: {err_body}",
+                file=sys.stderr,
+                flush=True,
+            )
+        raise RuntimeError(
+            f"JSearch request failed ({safe_err}): {err_body or 'empty body'}"
+        ) from None
+    except (URLError, OSError, ValueError) as exc:
+        safe_err = str(exc).replace(clean_key, "***") if clean_key else str(exc)
         raise RuntimeError(f"JSearch request failed: {safe_err}") from None
 
     data = payload.get("data") if isinstance(payload, dict) else None
