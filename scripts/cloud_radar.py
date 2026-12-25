@@ -26,7 +26,8 @@ from urllib.request import Request, urlopen
 
 DUBAI_TZ = timezone(timedelta(hours=4))
 DEFAULT_MODEL = "gemini-helium"
-DEFAULT_GEMINI_TIMEOUT_SECONDS = 60
+DEFAULT_THINKING_LEVEL = "low"
+DEFAULT_GEMINI_TIMEOUT_SECONDS = 180
 MAX_SCOUT_ATTEMPTS = 2
 RETRY_BACKOFF_SECONDS = 2
 DEFAULT_ALERT_MIN_SCORE = 8
@@ -609,11 +610,17 @@ def resolve_dashboard_url() -> str:
 
 
 def get_gemini_timeout_ms() -> int:
-    """Return per-request Gemini HTTP timeout in milliseconds (default: 60,000 ms)."""
+    """Return per-request Gemini HTTP timeout in milliseconds (default: 180,000 ms)."""
     raw = os.environ.get("GEMINI_TIMEOUT_SECONDS", "").strip()
     seconds = safe_int(raw, DEFAULT_GEMINI_TIMEOUT_SECONDS) if raw else DEFAULT_GEMINI_TIMEOUT_SECONDS
-    seconds = max(15, min(120, seconds))
+    seconds = max(15, min(300, seconds))
     return seconds * 1000
+
+
+def get_thinking_level() -> str:
+    """Return Gemini thinking level from GEMINI_THINKING_LEVEL env var (default: 'low')."""
+    raw = os.environ.get("GEMINI_THINKING_LEVEL", "").strip().lower()
+    return raw or DEFAULT_THINKING_LEVEL
 
 
 def get_alert_min_score() -> int:
@@ -851,10 +858,12 @@ def call_scout_with_search(
     user_prompt: str,
     json_schema: dict[str, Any],
     result_key: str,
+    thinking_level: str | None = None,
     max_attempts: int = MAX_SCOUT_ATTEMPTS,
     backoff_seconds: int = RETRY_BACKOFF_SECONDS,
 ) -> tuple[list[dict[str, Any]], list[str]]:
     """Invoke the Gemini Interactions API with Google Search + JSON Schema."""
+    effective_thinking_level = (thinking_level or "").strip().lower() or get_thinking_level()
     last_error: Exception | None = None
     for attempt in range(1, max_attempts + 1):
         try:
@@ -863,6 +872,7 @@ def call_scout_with_search(
                 system_instruction=system_instruction,
                 input=user_prompt,
                 tools=[{"type": "google_search"}],
+                generation_config={"thinking_level": effective_thinking_level},
                 response_format={
                     "type": "text",
                     "mime_type": "application/json",
@@ -895,6 +905,7 @@ def run_job_scout(
     model: str,
     existing_jobs: list[dict[str, Any]],
     today_iso: str,
+    thinking_level: str | None = None,
 ) -> tuple[list[dict[str, Any]], list[str]]:
     """Run Job Scout via Gemini Interactions API + Google Search grounding."""
     system_instruction = load_system_instruction("job-scout.md")
@@ -918,6 +929,7 @@ def run_job_scout(
         user_prompt=prompt,
         json_schema=JOB_RESPONSE_SCHEMA,
         result_key="jobs",
+        thinking_level=thinking_level,
     )
 
 
@@ -926,6 +938,7 @@ def run_room_scout(
     model: str,
     existing_rooms: list[dict[str, Any]],
     today_iso: str,
+    thinking_level: str | None = None,
 ) -> tuple[list[dict[str, Any]], list[str]]:
     """Run Room Scout via Gemini Interactions API + Google Search grounding."""
     system_instruction = load_system_instruction("room-scout.md")
@@ -950,6 +963,7 @@ def run_room_scout(
         user_prompt=prompt,
         json_schema=ROOM_RESPONSE_SCHEMA,
         result_key="rooms",
+        thinking_level=thinking_level,
     )
 
 
@@ -984,13 +998,15 @@ def main(argv: list[str] | None = None) -> int:
 
     min_score = get_alert_min_score()
     timeout_ms = get_gemini_timeout_ms()
+    thinking_level = get_thinking_level()
     dashboard_url = resolve_dashboard_url()
 
     if args.dry_run:
         job_inst = load_system_instruction("job-scout.md")
         room_inst = load_system_instruction("room-scout.md")
         print(
-            f"[dry-run] OK | model={args.model} | timeout_ms={timeout_ms} | "
+            f"[dry-run] OK | model={args.model} | thinking_level={thinking_level} | "
+            f"timeout_ms={timeout_ms} | "
             f"max_attempts={MAX_SCOUT_ATTEMPTS} | min_alert_score={min_score} | "
             f"job-scout={len(job_inst)} chars | room-scout={len(room_inst)} chars | "
             f"existing jobs={len(state['jobs'])}, rooms={len(state['rooms'])}",
@@ -1060,11 +1076,12 @@ def main(argv: list[str] | None = None) -> int:
         try:
             print(
                 f"[jobs] Running Job Scout with {args.model} + Google Search "
-                f"(timeout={timeout_ms // 1000}s, max_attempts={MAX_SCOUT_ATTEMPTS})...",
+                f"(thinking={thinking_level}, timeout={timeout_ms // 1000}s, "
+                f"max_attempts={MAX_SCOUT_ATTEMPTS})...",
                 flush=True,
             )
             incoming_jobs, job_citations = run_job_scout(
-                client, args.model, state["jobs"], today_iso
+                client, args.model, state["jobs"], today_iso, thinking_level=thinking_level
             )
             state["jobs"], net_new_jobs, skipped = dedupe_and_merge_jobs(
                 state["jobs"], incoming_jobs, today_iso
@@ -1083,11 +1100,12 @@ def main(argv: list[str] | None = None) -> int:
         try:
             print(
                 f"[rooms] Running Room Scout with {args.model} + Google Search "
-                f"(timeout={timeout_ms // 1000}s, max_attempts={MAX_SCOUT_ATTEMPTS})...",
+                f"(thinking={thinking_level}, timeout={timeout_ms // 1000}s, "
+                f"max_attempts={MAX_SCOUT_ATTEMPTS})...",
                 flush=True,
             )
             incoming_rooms, room_citations = run_room_scout(
-                client, args.model, state["rooms"], today_iso
+                client, args.model, state["rooms"], today_iso, thinking_level=thinking_level
             )
             state["rooms"], net_new_rooms, drops, skipped = dedupe_and_merge_rooms(
                 state["rooms"], incoming_rooms, today_iso
