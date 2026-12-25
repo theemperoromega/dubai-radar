@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 from datetime import datetime, timedelta, timezone
+import html
 import json
 import os
 from pathlib import Path
@@ -19,10 +20,17 @@ import sys
 import tempfile
 import time
 from typing import Any
+from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
+from urllib.request import Request, urlopen
 
 DUBAI_TZ = timezone(timedelta(hours=4))
 DEFAULT_MODEL = "gemini-helium"
+DEFAULT_GEMINI_TIMEOUT_SECONDS = 60
+MAX_SCOUT_ATTEMPTS = 2
+RETRY_BACKOFF_SECONDS = 2
+DEFAULT_ALERT_MIN_SCORE = 8
+TELEGRAM_MAX_MESSAGE_LEN = 4000
 MAX_RESULTS_PER_SCOUT = 12
 MAX_EXISTING_HINTS = 80
 TRACKING_QUERY_PARAMS = {
@@ -391,9 +399,13 @@ def dedupe_and_merge_jobs(
     existing: list[dict[str, Any]],
     incoming: list[dict[str, Any]],
     today_iso: str,
-) -> tuple[list[dict[str, Any]], int, int]:
-    """Deduplicate new jobs against existing state and return (merged, added, skipped)."""
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], int]:
+    """Deduplicate new jobs against existing state.
+
+    Returns (merged_jobs, net_new_jobs, skipped_count).
+    """
     merged = [dict(item) for item in existing]
+    new_records: list[dict[str, Any]] = []
     seen_urls: set[str] = set()
     seen_keys: set[tuple[str, str, str]] = set()
     seen_ids: set[str] = set()
@@ -406,7 +418,6 @@ def dedupe_and_merge_jobs(
             seen_urls.add(canon)
         seen_keys.add(job_fallback_key(item))
 
-    added = 0
     skipped = 0
     compact_date = today_iso.replace("-", "")
 
@@ -454,25 +465,30 @@ def dedupe_and_merge_jobs(
             ],
         }
         merged.append(record)
+        new_records.append(record)
         seen_ids.add(item_id)
         seen_urls.add(canon)
         seen_keys.add(fkey)
-        added += 1
 
     merged.sort(
         key=lambda x: (str(x.get("first_seen", "")), safe_int(x.get("score"), 0)),
         reverse=True,
     )
-    return merged, added, skipped
+    new_records.sort(key=lambda x: safe_int(x.get("score"), 0), reverse=True)
+    return merged, new_records, skipped
 
 
 def dedupe_and_merge_rooms(
     existing: list[dict[str, Any]],
     incoming: list[dict[str, Any]],
     today_iso: str,
-) -> tuple[list[dict[str, Any]], int, int, int]:
-    """Deduplicate new rooms, track price drops, and return (merged, added, drops, skipped)."""
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], int, int]:
+    """Deduplicate new rooms and track price drops.
+
+    Returns (merged_rooms, net_new_rooms, price_drops_count, skipped_count).
+    """
     merged = [dict(item) for item in existing]
+    new_records: list[dict[str, Any]] = []
     url_to_idx: dict[str, int] = {}
     key_to_idx: dict[tuple[str, str, str], int] = {}
     seen_ids: set[str] = set()
@@ -485,7 +501,6 @@ def dedupe_and_merge_rooms(
             url_to_idx[canon] = idx
         key_to_idx[room_fallback_key(item)] = idx
 
-    added = 0
     price_drops = 0
     skipped = 0
     compact_date = today_iso.replace("-", "")
@@ -567,16 +582,248 @@ def dedupe_and_merge_rooms(
         }
         new_idx = len(merged)
         merged.append(record)
+        new_records.append(record)
         seen_ids.add(item_id)
         url_to_idx[canon] = new_idx
         key_to_idx[fkey] = new_idx
-        added += 1
 
     merged.sort(
         key=lambda x: (str(x.get("first_seen", "")), safe_int(x.get("score"), 0)),
         reverse=True,
     )
-    return merged, added, price_drops, skipped
+    new_records.sort(key=lambda x: safe_int(x.get("score"), 0), reverse=True)
+    return merged, new_records, price_drops, skipped
+
+
+def resolve_dashboard_url() -> str:
+    """Resolve the GitHub Pages dashboard URL from env or GITHUB_REPOSITORY."""
+    explicit = os.environ.get("DASHBOARD_URL", "").strip()
+    if explicit and canonicalize_url(explicit):
+        return explicit
+    gh_repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
+    if "/" in gh_repo:
+        owner, repo = gh_repo.split("/", 1)
+        if owner and repo:
+            return f"https://{owner}.github.io/{repo}/"
+    return ""
+
+
+def get_gemini_timeout_ms() -> int:
+    """Return per-request Gemini HTTP timeout in milliseconds (default: 60,000 ms)."""
+    raw = os.environ.get("GEMINI_TIMEOUT_SECONDS", "").strip()
+    seconds = safe_int(raw, DEFAULT_GEMINI_TIMEOUT_SECONDS) if raw else DEFAULT_GEMINI_TIMEOUT_SECONDS
+    seconds = max(15, min(120, seconds))
+    return seconds * 1000
+
+
+def get_alert_min_score() -> int:
+    """Return the minimum score threshold for Telegram alerts (default: 8)."""
+    raw = os.environ.get("TELEGRAM_MIN_SCORE", "").strip()
+    return safe_int(raw, DEFAULT_ALERT_MIN_SCORE) if raw else DEFAULT_ALERT_MIN_SCORE
+
+
+def filter_alert_candidates(
+    net_new_jobs: list[dict[str, Any]],
+    net_new_rooms: list[dict[str, Any]],
+    min_score: int = DEFAULT_ALERT_MIN_SCORE,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Filter strictly net-new jobs and rooms meeting score >= min_score."""
+    qualifying_jobs = [
+        item for item in net_new_jobs if safe_int(item.get("score"), 0) >= min_score
+    ]
+    qualifying_rooms = [
+        item for item in net_new_rooms if safe_int(item.get("score"), 0) >= min_score
+    ]
+    qualifying_jobs.sort(key=lambda x: safe_int(x.get("score"), 0), reverse=True)
+    qualifying_rooms.sort(key=lambda x: safe_int(x.get("score"), 0), reverse=True)
+    return qualifying_jobs, qualifying_rooms
+
+
+def _truncate(text: str, max_chars: int = 140) -> str:
+    cleaned = re.sub(r"\s+", " ", (text or "").strip())
+    if len(cleaned) <= max_chars:
+        return cleaned
+    return cleaned[: max_chars - 1].rstrip() + "…"
+
+
+def format_alert_item_html(item: dict[str, Any], kind: str) -> str:
+    """Render one Job or Room alert entry as Telegram-safe HTML."""
+    esc = lambda value: html.escape(str(value or ""), quote=True)
+    score = safe_int(item.get("score"), 0)
+    title = esc(_truncate(str(item.get("title") or "Untitled"), 120))
+    flags = [f for f in (item.get("red_flags") or []) if str(f).strip()]
+    flag_count = len(flags)
+    raw_url = str(item.get("url") or "").strip()
+    valid_url = raw_url if canonicalize_url(raw_url) else ""
+
+    if kind == "job":
+        tag = "Job"
+        pay_raw = str(item.get("pay_aed") or "Unspecified")
+        cadence = str(item.get("pay_cadence") or "").strip()
+        pay_text = (
+            f"{pay_raw} ({cadence})"
+            if cadence and cadence != "unspecified"
+            else pay_raw
+        )
+        company = str(item.get("company") or "").strip()
+        schedule = str(item.get("schedule") or "Flexible / check listing").strip()
+        detail_label = "Schedule"
+        detail_val = f"{schedule} · {company}" if company else schedule
+    else:
+        tag = "Room"
+        rent_val = safe_int(item.get("rent_aed"), 0)
+        bills_note = "bills incl." if item.get("bills_included") else "check bills"
+        pay_text = f"{rent_val:,} AED/mo ({bills_note})" if rent_val > 0 else "Rent unspecified"
+        area = str(item.get("area") or "Dubai").strip()
+        metro = str(item.get("nearest_metro") or "").strip()
+        detail_label = "Area"
+        detail_val = f"{area} · Metro: {metro}" if metro else area
+
+    lines = [
+        f"• <b>[{tag} · Score {score}]</b> {title}",
+        f"  AED: {esc(_truncate(pay_text, 90))} | {detail_label}: {esc(_truncate(detail_val, 110))}",
+        f"  Red flags: {flag_count}"
+        + (f" | <a href=\"{esc(valid_url)}\">Open listing</a>" if valid_url else ""),
+    ]
+    return "\n".join(lines)
+
+
+def build_telegram_messages(
+    jobs: list[dict[str, Any]],
+    rooms: list[dict[str, Any]],
+    today_iso: str,
+    dashboard_url: str = "",
+    max_len: int = TELEGRAM_MAX_MESSAGE_LEN,
+) -> list[str]:
+    """Build one or more Telegram HTML digest messages, cleanly split <= max_len."""
+    blocks = [format_alert_item_html(j, "job") for j in jobs] + [
+        format_alert_item_html(r, "room") for r in rooms
+    ]
+    if not blocks:
+        return []
+
+    total = len(blocks)
+    base_header = (
+        f"<b>Dubai Radar Alert ({html.escape(today_iso, quote=True)})</b>\n"
+        f"Net-new matches: {len(jobs)} job(s), {len(rooms)} room(s)"
+    )
+    footer = ""
+    if dashboard_url and canonicalize_url(dashboard_url):
+        footer = (
+            f"\n\n<a href=\"{html.escape(dashboard_url, quote=True)}\">"
+            "Open Dubai Radar Dashboard</a>"
+        )
+
+    # Reserve space for a multi-part suffix like " (Part 99/99)" on every chunk.
+    part_reserve = 16
+    chunks_blocks: list[list[str]] = []
+    current_blocks: list[str] = []
+    current_len = len(base_header) + part_reserve
+
+    for block in blocks:
+        addition = 2 + len(block)  # "\n\n" separator + block
+        if current_blocks and (current_len + addition > max_len):
+            chunks_blocks.append(current_blocks)
+            current_blocks = [block]
+            current_len = len(base_header) + part_reserve + addition
+        else:
+            current_blocks.append(block)
+            current_len += addition
+
+    if current_blocks:
+        chunks_blocks.append(current_blocks)
+
+    # Ensure footer fits on the final chunk without exceeding max_len.
+    if footer:
+        last_body = "\n\n".join(chunks_blocks[-1])
+        last_len = len(base_header) + part_reserve + 2 + len(last_body) + len(footer)
+        if last_len > max_len and len(chunks_blocks[-1]) > 1:
+            overflow = chunks_blocks[-1].pop()
+            chunks_blocks.append([overflow])
+
+    messages: list[str] = []
+    num_parts = len(chunks_blocks)
+    for idx, part_blocks in enumerate(chunks_blocks, start=1):
+        part_label = f" (Part {idx}/{num_parts})" if num_parts > 1 else ""
+        header = (
+            f"<b>Dubai Radar Alert ({html.escape(today_iso, quote=True)}){part_label}</b>\n"
+            f"Net-new matches: {len(jobs)} job(s), {len(rooms)} room(s)"
+        )
+        body = "\n\n".join(part_blocks)
+        msg = f"{header}\n\n{body}"
+        if idx == num_parts and footer and len(msg) + len(footer) <= max_len:
+            msg += footer
+        messages.append(msg)
+
+    return messages
+
+
+def send_telegram_messages(
+    messages: list[str],
+    bot_token: str | None = None,
+    chat_id: str | None = None,
+    timeout_seconds: int = 15,
+) -> bool:
+    """Send Telegram HTML messages via stdlib urllib.request. Never raises."""
+    token = (
+        bot_token if bot_token is not None else os.environ.get("TELEGRAM_BOT_TOKEN", "")
+    ).strip()
+    target_chat = (
+        chat_id if chat_id is not None else os.environ.get("TELEGRAM_CHAT_ID", "")
+    ).strip()
+
+    if not token or not target_chat:
+        print(
+            "[telegram] Skipped: TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is not set.",
+            flush=True,
+        )
+        return False
+
+    if not messages:
+        print("[telegram] No qualifying net-new matches to alert.", flush=True)
+        return False
+
+    endpoint = f"https://api.telegram.org/bot{token}/sendMessage"
+    all_ok = True
+    for idx, text in enumerate(messages, start=1):
+        payload = json.dumps(
+            {
+                "chat_id": target_chat,
+                "text": text,
+                "parse_mode": "HTML",
+                "disable_web_page_preview": True,
+            }
+        ).encode("utf-8")
+        req = Request(
+            endpoint,
+            data=payload,
+            headers={"Content-Type": "application/json; charset=utf-8"},
+            method="POST",
+        )
+        try:
+            with urlopen(req, timeout=timeout_seconds) as resp:
+                body = resp.read().decode("utf-8", errors="replace")
+                parsed = json.loads(body) if body else {}
+                if not parsed.get("ok"):
+                    all_ok = False
+                    desc = str(parsed.get("description", "unknown error"))
+                    print(
+                        f"[telegram] Warning: message {idx}/{len(messages)} rejected: {desc}",
+                        file=sys.stderr,
+                        flush=True,
+                    )
+        except (HTTPError, URLError, OSError, ValueError) as exc:
+            all_ok = False
+            safe_err = str(exc).replace(token, "***")
+            print(
+                f"[telegram] Warning: failed to send message {idx}/{len(messages)}: {safe_err}",
+                file=sys.stderr,
+                flush=True,
+            )
+
+    if all_ok:
+        print(f"[telegram] Sent {len(messages)} alert message(s).", flush=True)
+    return all_ok
 
 
 def build_existing_hints(items: list[dict[str, Any]], kind: str) -> str:
@@ -604,7 +851,8 @@ def call_scout_with_search(
     user_prompt: str,
     json_schema: dict[str, Any],
     result_key: str,
-    max_attempts: int = 3,
+    max_attempts: int = MAX_SCOUT_ATTEMPTS,
+    backoff_seconds: int = RETRY_BACKOFF_SECONDS,
 ) -> tuple[list[dict[str, Any]], list[str]]:
     """Invoke the Gemini Interactions API with Google Search + JSON Schema."""
     last_error: Exception | None = None
@@ -631,13 +879,13 @@ def call_scout_with_search(
         except Exception as exc:
             last_error = exc
             if attempt < max_attempts:
-                wait_seconds = 3 * attempt
                 print(
                     f"[warn] Attempt {attempt}/{max_attempts} failed ({exc}); "
-                    f"retrying in {wait_seconds}s...",
+                    f"retrying in {backoff_seconds}s...",
                     file=sys.stderr,
+                    flush=True,
                 )
-                time.sleep(wait_seconds)
+                time.sleep(backoff_seconds)
     assert last_error is not None
     raise last_error
 
@@ -734,14 +982,62 @@ def main(argv: list[str] | None = None) -> int:
     today_iso = now_dubai.strftime("%Y-%m-%d")
     state = load_state(STATE_PATH)
 
+    min_score = get_alert_min_score()
+    timeout_ms = get_gemini_timeout_ms()
+    dashboard_url = resolve_dashboard_url()
+
     if args.dry_run:
         job_inst = load_system_instruction("job-scout.md")
         room_inst = load_system_instruction("room-scout.md")
         print(
-            f"[dry-run] OK | model={args.model} | "
+            f"[dry-run] OK | model={args.model} | timeout_ms={timeout_ms} | "
+            f"max_attempts={MAX_SCOUT_ATTEMPTS} | min_alert_score={min_score} | "
             f"job-scout={len(job_inst)} chars | room-scout={len(room_inst)} chars | "
-            f"existing jobs={len(state['jobs'])}, rooms={len(state['rooms'])}"
+            f"existing jobs={len(state['jobs'])}, rooms={len(state['rooms'])}",
+            flush=True,
         )
+        preview_jobs, preview_rooms = filter_alert_candidates(
+            state["jobs"], state["rooms"], min_score=min_score
+        )
+        is_sample = False
+        if not preview_jobs and not preview_rooms:
+            is_sample = True
+            preview_jobs = [
+                {
+                    "title": "Part-Time Python & AI Automation Assistant (Sample)",
+                    "company": "Dubai Tech Studio",
+                    "pay_aed": "2,200 AED/month",
+                    "pay_cadence": "weekly",
+                    "schedule": "Remote flexible ~15h/wk",
+                    "url": "https://example.com/dubai-python-role",
+                    "score": 90,
+                    "red_flags": [],
+                }
+            ]
+            preview_rooms = [
+                {
+                    "title": "Closed Partition Near Al Rigga Metro (Sample)",
+                    "area": "Al Rigga, Deira",
+                    "nearest_metro": "Al Rigga (Red)",
+                    "rent_aed": 1450,
+                    "bills_included": True,
+                    "url": "https://example.com/al-rigga-partition",
+                    "score": 88,
+                    "red_flags": ["Deposit terms unspecified"],
+                }
+            ]
+        preview_url = dashboard_url or "https://theemperoromega.github.io/dubai-radar/"
+        preview_msgs = build_telegram_messages(
+            preview_jobs, preview_rooms, today_iso, dashboard_url=preview_url
+        )
+        label = "SAMPLE " if is_sample else ""
+        print(
+            f"\n--- [dry-run] {label}Telegram Preview ({len(preview_msgs)} msg) ---",
+            flush=True,
+        )
+        for msg in preview_msgs:
+            print(msg, flush=True)
+        print("--- End Telegram Preview ---", flush=True)
         return 0
 
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -749,58 +1045,92 @@ def main(argv: list[str] | None = None) -> int:
         print(
             "[error] GEMINI_API_KEY environment variable is not set.",
             file=sys.stderr,
+            flush=True,
         )
         return 1
 
     from google import genai
 
-    client = genai.Client(api_key=api_key)
+    client = genai.Client(api_key=api_key, http_options={"timeout": timeout_ms})
     failures: list[str] = []
+    net_new_jobs: list[dict[str, Any]] = []
+    net_new_rooms: list[dict[str, Any]] = []
 
     if args.scout in ("all", "jobs"):
         try:
-            print(f"[jobs] Running Job Scout with {args.model} + Google Search...")
+            print(
+                f"[jobs] Running Job Scout with {args.model} + Google Search "
+                f"(timeout={timeout_ms // 1000}s, max_attempts={MAX_SCOUT_ATTEMPTS})...",
+                flush=True,
+            )
             incoming_jobs, job_citations = run_job_scout(
                 client, args.model, state["jobs"], today_iso
             )
-            state["jobs"], added, skipped = dedupe_and_merge_jobs(
+            state["jobs"], net_new_jobs, skipped = dedupe_and_merge_jobs(
                 state["jobs"], incoming_jobs, today_iso
             )
             print(
-                f"[jobs] Done: returned={len(incoming_jobs)}, added={added}, "
+                f"[jobs] Done: returned={len(incoming_jobs)}, added={len(net_new_jobs)}, "
                 f"skipped={skipped}, citations={len(job_citations)}, "
-                f"total={len(state['jobs'])}"
+                f"total={len(state['jobs'])}",
+                flush=True,
             )
         except Exception as exc:
             failures.append(f"jobs: {exc}")
-            print(f"[error] Job Scout failed: {exc}", file=sys.stderr)
+            print(f"[error] Job Scout failed: {exc}", file=sys.stderr, flush=True)
 
     if args.scout in ("all", "rooms"):
         try:
-            print(f"[rooms] Running Room Scout with {args.model} + Google Search...")
+            print(
+                f"[rooms] Running Room Scout with {args.model} + Google Search "
+                f"(timeout={timeout_ms // 1000}s, max_attempts={MAX_SCOUT_ATTEMPTS})...",
+                flush=True,
+            )
             incoming_rooms, room_citations = run_room_scout(
                 client, args.model, state["rooms"], today_iso
             )
-            state["rooms"], added, drops, skipped = dedupe_and_merge_rooms(
+            state["rooms"], net_new_rooms, drops, skipped = dedupe_and_merge_rooms(
                 state["rooms"], incoming_rooms, today_iso
             )
             print(
-                f"[rooms] Done: returned={len(incoming_rooms)}, added={added}, "
+                f"[rooms] Done: returned={len(incoming_rooms)}, added={len(net_new_rooms)}, "
                 f"price_drops={drops}, skipped={skipped}, "
-                f"citations={len(room_citations)}, total={len(state['rooms'])}"
+                f"citations={len(room_citations)}, total={len(state['rooms'])}",
+                flush=True,
             )
         except Exception as exc:
             failures.append(f"rooms: {exc}")
-            print(f"[error] Room Scout failed: {exc}", file=sys.stderr)
+            print(f"[error] Room Scout failed: {exc}", file=sys.stderr, flush=True)
 
-    # Save progress if at least one scout succeeded.
+    # Save progress BEFORE attempting Telegram alerts so network issues never block persistence.
     if len(failures) < (2 if args.scout == "all" else 1):
         state["updated_at"] = now_dubai.isoformat(timespec="seconds")
         save_state_atomic(state, STATE_PATH)
-        print(f"[state] Updated {STATE_PATH.relative_to(REPO_ROOT)}")
+        print(f"[state] Updated {STATE_PATH.relative_to(REPO_ROOT)}", flush=True)
+
+    alert_jobs, alert_rooms = filter_alert_candidates(
+        net_new_jobs, net_new_rooms, min_score=min_score
+    )
+    if alert_jobs or alert_rooms:
+        telegram_msgs = build_telegram_messages(
+            alert_jobs,
+            alert_rooms,
+            today_iso,
+            dashboard_url=dashboard_url,
+        )
+        send_telegram_messages(telegram_msgs)
+    else:
+        print(
+            f"[telegram] No net-new listings with score >= {min_score}; skipping alert.",
+            flush=True,
+        )
 
     if failures:
-        print(f"[error] One or more scouts failed: {'; '.join(failures)}", file=sys.stderr)
+        print(
+            f"[error] One or more scouts failed: {'; '.join(failures)}",
+            file=sys.stderr,
+            flush=True,
+        )
         return 1
     return 0
 
