@@ -4,35 +4,43 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0b0f17">
-  <title>Dubai Radar — Jobs &amp; Rooms</title>
+  <meta name="theme-color" content="#09090B">
+  <title>Dubai Radar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
-      --bg: #0b0f17;
-      --surface: #121826;
-      --surface-2: #192234;
-      --surface-3: #222e45;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(148, 163, 184, 0.28);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --subtle: #64748b;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --green: #34d399;
-      --green-soft: rgba(52, 211, 153, 0.14);
-      --amber: #fbbf24;
-      --amber-soft: rgba(251, 191, 36, 0.14);
-      --red: #fb7185;
-      --red-soft: rgba(251, 113, 133, 0.16);
-      --purple: #a78bfa;
-      --purple-soft: rgba(167, 139, 250, 0.15);
-      --radius-sm: 10px;
-      --radius-md: 14px;
-      --radius-lg: 18px;
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --bg: #09090B;
+      --surface: #111113;
+      --surface-hover: #16161A;
+      --surface-subtle: #18181B;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.15);
+      --border-faint: rgba(255, 255, 255, 0.06);
+      --text: #F4F4F5;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
+
+      --emerald-text: #6EE7B7;
+      --emerald-bg: rgba(16, 185, 129, 0.10);
+      --emerald-border: rgba(16, 185, 129, 0.22);
+
+      --amber-text: #FCD34D;
+      --amber-bg: rgba(245, 158, 11, 0.10);
+      --amber-border: rgba(245, 158, 11, 0.22);
+
+      --rose-text: #FDA4AF;
+      --rose-dot: #FB7185;
+
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 10px;
+      --transition: 150ms ease;
     }
 
     *, *::before, *::after {
@@ -41,610 +49,766 @@
 
     html {
       -webkit-text-size-adjust: 100%;
+      background: var(--bg);
     }
 
     body {
       margin: 0;
       min-height: 100dvh;
       font-family: var(--font-sans);
-      background:
-        radial-gradient(circle at 15% -10%, rgba(56, 189, 248, 0.12), transparent 42%),
-        radial-gradient(circle at 90% 0%, rgba(52, 211, 153, 0.08), transparent 36%),
-        var(--bg);
-      color: var(--text);
+      font-size: 14px;
       line-height: 1.5;
-      padding-bottom: max(2rem, env(safe-area-inset-bottom));
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      padding-bottom: max(40px, env(safe-area-inset-bottom));
     }
 
-    .app {
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
       width: 100%;
-      max-width: 960px;
+      max-width: 1040px;
       margin-inline: auto;
-      padding-inline: 1rem;
+      padding-inline: 16px;
     }
 
+    @media (min-width: 768px) {
+      .container {
+        padding-inline: 24px;
+      }
+    }
+
+    /* Sticky Top Bar */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 20;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: rgba(11, 15, 23, 0.84);
+      z-index: 30;
+      background: rgba(9, 9, 11, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding-block: 0.85rem;
-      padding-top: max(0.85rem, env(safe-area-inset-top));
+      padding-top: env(safe-area-inset-top);
     }
 
     .topbar-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      max-width: 960px;
-      margin-inline: auto;
-      padding-inline: 1rem;
+      gap: 12px;
+      min-height: 52px;
+      padding-block: 8px;
+      flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 10px;
       min-width: 0;
     }
 
-    .pulse-dot {
-      width: 10px;
-      height: 10px;
+    .status-dot {
+      width: 7px;
+      height: 7px;
       border-radius: 999px;
-      background: var(--green);
-      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.18);
+      background: #10B981;
       flex-shrink: 0;
     }
 
-    .brand h1 {
+    .brand-title {
       margin: 0;
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .brand-meta {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .refresh-btn {
-      appearance: none;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-2);
-      color: var(--text);
-      border-radius: var(--radius-sm);
-      padding: 0.55rem 0.85rem;
-      min-height: 44px;
-      font: inherit;
-      font-size: 0.85rem;
+      font-size: 14px;
       font-weight: 600;
-      cursor: pointer;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .brand-sep {
+      color: rgba(255, 255, 255, 0.18);
+      user-select: none;
+    }
+
+    .updated-meta {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    /* Segmented Controls (Tabs & Track Filter) */
+    .segmented {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      flex-shrink: 0;
-      transition: background-color 140ms ease, border-color 140ms ease, transform 100ms ease;
-    }
-
-    .refresh-btn:hover {
-      background: var(--surface-3);
-      border-color: var(--accent);
-    }
-
-    .refresh-btn:active {
-      transform: scale(0.98);
-    }
-
-    .refresh-btn:focus-visible,
-    .tab-btn:focus-visible,
-    .chip:focus-visible,
-    .cta-link:focus-visible,
-    .search-input:focus-visible,
-    .sort-select:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.65rem;
-      margin-block: 1rem;
-    }
-
-    @media (min-width: 640px) {
-      .stats-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-    }
-
-    .stat-card {
+      padding: 2px;
+      border-radius: var(--radius-md);
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 0.8rem 0.9rem;
+      gap: 2px;
     }
 
-    .stat-label {
-      font-size: 0.74rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .stat-value {
-      font-size: 1.4rem;
-      font-weight: 700;
-      margin-top: 0.15rem;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .stat-value.accent { color: var(--accent); }
-    .stat-value.green { color: var(--green); }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.45rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 0.3rem;
-      margin-bottom: 0.9rem;
-    }
-
-    .tab-btn {
+    .seg-btn {
       appearance: none;
       border: 0;
       background: transparent;
-      color: var(--muted);
-      font: inherit;
-      font-size: 0.95rem;
-      font-weight: 600;
-      min-height: 44px;
-      border-radius: 10px;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      transition: background-color 150ms ease, color 150ms ease;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background-color var(--transition), color var(--transition);
     }
 
-    .tab-btn[aria-selected="true"] {
-      background: var(--surface-3);
+    .seg-btn:hover {
       color: var(--text);
-      box-shadow: inset 0 0 0 1px var(--border-strong);
     }
 
-    .tab-count {
-      font-size: 0.78rem;
+    .seg-btn[aria-selected="true"],
+    .seg-btn[aria-pressed="true"] {
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--text);
+    }
+
+    .seg-count {
+      font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      padding: 0.12rem 0.5rem;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.14);
-      color: var(--muted);
+      font-size: 11px;
+      color: var(--text-muted);
     }
 
-    .tab-btn[aria-selected="true"] .tab-count {
-      background: var(--accent-soft);
-      color: var(--accent);
+    .seg-btn[aria-selected="true"] .seg-count {
+      color: var(--text-secondary);
     }
 
-    .controls {
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-      margin-bottom: 1rem;
-    }
-
-    .controls-row {
-      display: flex;
-      gap: 0.55rem;
-      flex-wrap: wrap;
-    }
-
-    .search-input {
-      flex: 1 1 200px;
-      min-height: 44px;
-      padding: 0.55rem 0.85rem;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font: inherit;
-      font-size: 0.92rem;
-    }
-
-    .search-input::placeholder {
-      color: var(--subtle);
-    }
-
-    .sort-select {
-      min-height: 44px;
-      padding: 0.55rem 0.75rem;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font: inherit;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-
-    .chips {
-      display: flex;
-      gap: 0.45rem;
-      overflow-x: auto;
-      padding-bottom: 0.15rem;
-      scrollbar-width: none;
-    }
-
-    .chips::-webkit-scrollbar {
-      display: none;
-    }
-
-    .chip {
+    .icon-btn {
       appearance: none;
       border: 1px solid var(--border);
       background: var(--surface);
-      color: var(--muted);
-      font: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 0.42rem 0.78rem;
-      min-height: 36px;
-      border-radius: 999px;
-      white-space: nowrap;
+      color: var(--text-secondary);
+      height: 32px;
+      padding: 0 10px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
       cursor: pointer;
-      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background-color var(--transition), border-color var(--transition), color var(--transition);
     }
 
-    .chip[aria-pressed="true"] {
-      background: var(--accent-soft);
-      border-color: rgba(56, 189, 248, 0.45);
-      color: var(--accent);
+    .icon-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+      color: var(--text);
     }
 
+    .icon-btn:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 1.5px solid rgba(244, 244, 245, 0.45);
+      outline-offset: 2px;
+    }
+
+    /* Summary Strip */
+    .summary-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      padding-block: 10px;
+      border-bottom: 1px solid var(--border-faint);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .summary-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .summary-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .summary-val.emerald {
+      color: var(--emerald-text);
+    }
+
+    .summary-div {
+      color: rgba(255, 255, 255, 0.14);
+      user-select: none;
+    }
+
+    /* Slim Filter Bar */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-block: 12px 14px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 200px;
+      min-width: 170px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 32px;
+      padding: 0 10px 0 30px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:hover {
+      border-color: var(--border-hover);
+    }
+
+    .search-input:focus {
+      border-color: rgba(255, 255, 255, 0.24);
+      background: var(--surface-hover);
+    }
+
+    .toggle-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      height: 32px;
+      padding: 0 10px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+    }
+
+    .toggle-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+      color: var(--text);
+    }
+
+    .toggle-btn[aria-pressed="true"] {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: var(--text);
+    }
+
+    .toggle-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--text-muted);
+      transition: background-color var(--transition);
+    }
+
+    .toggle-btn[aria-pressed="true"] .toggle-dot {
+      background: var(--emerald-text);
+    }
+
+    .sort-select {
+      height: 32px;
+      padding: 0 26px 0 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2371717A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 8px center;
+      appearance: none;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color var(--transition), color var(--transition);
+    }
+
+    .sort-select:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
+    }
+
+    .sort-select option {
+      background: #111113;
+      color: #F4F4F5;
+    }
+
+    /* Card Grid */
     .cards {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 0.85rem;
+      gap: 10px;
     }
 
-    @media (min-width: 760px) {
+    @media (min-width: 780px) {
       .cards {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
       }
     }
 
+    /* Refined Minimalist Card */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 1rem;
+      padding: 14px 15px;
       display: flex;
       flex-direction: column;
-      gap: 0.7rem;
-      box-shadow: var(--shadow);
+      gap: 9px;
       content-visibility: auto;
-      contain-intrinsic-size: 280px;
+      contain-intrinsic-size: auto 210px;
+      transition: background-color var(--transition), border-color var(--transition), opacity var(--transition);
     }
 
-    .card.has-flags {
-      border-color: rgba(251, 113, 133, 0.34);
+    @media (min-width: 780px) {
+      .card {
+        padding: 15px 16px;
+      }
+    }
+
+    .card:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+    }
+
+    .card.is-dismissed {
+      opacity: 0.48;
+    }
+
+    .card.is-applied {
+      border-color: rgba(16, 185, 129, 0.24);
     }
 
     .card-header {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 0.65rem;
+      gap: 12px;
+    }
+
+    .card-title-group {
+      min-width: 0;
     }
 
     .card-title {
       margin: 0;
-      font-size: 1.02rem;
-      font-weight: 700;
-      line-height: 1.3;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
       color: var(--text);
     }
 
     .card-subtitle {
-      margin: 0.2rem 0 0;
-      font-size: 0.85rem;
-      color: var(--muted);
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
     }
 
-    .score-pill {
-      font-size: 0.8rem;
-      font-weight: 700;
+    /* Score Pill */
+    .score-badge {
+      font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      padding: 0.28rem 0.58rem;
-      border-radius: 999px;
-      background: var(--surface-3);
-      color: var(--text);
-      flex-shrink: 0;
-      border: 1px solid var(--border-strong);
-    }
-
-    .score-pill.high {
-      background: var(--green-soft);
-      color: var(--green);
-      border-color: rgba(52, 211, 153, 0.32);
-    }
-
-    .score-pill.mid {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: rgba(56, 189, 248, 0.32);
-    }
-
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.28rem;
-      font-size: 0.76rem;
+      font-size: 12px;
       font-weight: 600;
-      padding: 0.24rem 0.56rem;
-      border-radius: 999px;
-      background: var(--surface-2);
-      color: var(--text);
+      line-height: 1;
+      padding: 5px 7px;
+      border-radius: var(--radius-sm);
+      flex-shrink: 0;
       border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
     }
 
-    .badge.green {
-      background: var(--green-soft);
-      color: var(--green);
-      border-color: rgba(52, 211, 153, 0.3);
+    .score-badge.high {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+      color: var(--emerald-text);
     }
 
-    .badge.accent {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: rgba(56, 189, 248, 0.3);
+    .score-badge.mid {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber-text);
     }
 
-    .badge.purple {
-      background: var(--purple-soft);
-      color: var(--purple);
-      border-color: rgba(167, 139, 250, 0.3);
-    }
-
-    .badge.amber {
-      background: var(--amber-soft);
-      color: var(--amber);
-      border-color: rgba(251, 191, 36, 0.35);
-    }
-
-    .badge.red {
-      background: var(--red-soft);
-      color: var(--red);
-      border-color: rgba(251, 113, 133, 0.4);
-    }
-
-    .price-line {
+    /* Inline Metadata Row */
+    .meta-row {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 5px 7px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.4;
     }
 
-    .price-main {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--green);
+    .meta-pay {
+      font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text);
     }
 
-    .price-old {
-      font-size: 0.85rem;
-      color: var(--subtle);
+    .meta-old-rent {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11.5px;
+      color: var(--text-muted);
       text-decoration: line-through;
     }
 
-    .meta-list {
+    .meta-dot {
+      color: rgba(255, 255, 255, 0.18);
+      user-select: none;
+    }
+
+    .meta-text {
+      color: var(--text-secondary);
+    }
+
+    /* Subtle Pills */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 500;
+      line-height: 1;
+      padding: 3px 7px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .pill.emerald {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+      color: var(--emerald-text);
+    }
+
+    .pill.amber {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber-text);
+    }
+
+    /* Body Summary directly on card surface */
+    .card-body {
       margin: 0;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 0.3rem;
-      font-size: 0.85rem;
-      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
     }
 
-    .meta-list strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .notes {
-      margin: 0;
-      font-size: 0.86rem;
-      color: #cbd5e1;
-      background: rgba(25, 34, 52, 0.65);
-      border-radius: var(--radius-sm);
-      padding: 0.6rem 0.75rem;
-      border: 1px solid var(--border);
-    }
-
-    .flags-box {
+    /* Subtle single-line Rose Red-Flag Note */
+    .flag-note {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.38rem;
-      padding-top: 0.1rem;
+      align-items: baseline;
+      gap: 7px;
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--rose-text);
+      opacity: 0.92;
     }
 
+    .flag-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--rose-dot);
+      flex-shrink: 0;
+      transform: translateY(-1px);
+    }
+
+    /* Footer Row */
     .card-footer {
       margin-top: auto;
-      padding-top: 0.4rem;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-faint);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.65rem;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    .seen-date {
-      font-size: 0.76rem;
-      color: var(--subtle);
+    .seen-meta {
+      font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
     }
 
-    .cta-link {
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .ghost-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      height: 28px;
+      padding: 0 8px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+    }
+
+    .ghost-btn:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+    }
+
+    .ghost-btn.active-applied {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+      color: var(--emerald-text);
+    }
+
+    .ghost-btn.active-dismissed {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--border);
+      color: var(--text-secondary);
+    }
+
+    .open-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.35rem;
-      min-height: 44px;
-      padding: 0.55rem 1rem;
+      gap: 4px;
+      height: 28px;
+      padding: 0 11px;
       border-radius: var(--radius-sm);
-      background: var(--accent);
-      color: #06121f;
-      font-size: 0.88rem;
-      font-weight: 700;
+      background: var(--text);
+      color: var(--bg);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
       text-decoration: none;
-      flex: 1 1 auto;
-      max-width: 220px;
-      transition: filter 140ms ease, transform 100ms ease;
+      white-space: nowrap;
+      transition: opacity var(--transition), background-color var(--transition);
     }
 
-    .cta-link:hover {
-      filter: brightness(1.08);
+    .open-btn:hover {
+      opacity: 0.88;
     }
 
-    .cta-link:active {
-      transform: scale(0.98);
-    }
-
-    .cta-link.disabled {
-      background: var(--surface-3);
-      color: var(--subtle);
+    .open-btn.disabled {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
       pointer-events: none;
     }
 
+    /* Empty / Loading State */
     .state-box {
-      background: var(--surface);
-      border: 1px dashed var(--border-strong);
+      border: 1px dashed var(--border);
       border-radius: var(--radius-lg);
-      padding: 2rem 1.25rem;
+      padding: 40px 20px;
       text-align: center;
-      color: var(--muted);
+      color: var(--text-muted);
+      background: var(--surface);
     }
 
     .state-box h2 {
-      margin: 0 0 0.4rem;
-      font-size: 1.05rem;
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 600;
       color: var(--text);
     }
 
     .state-box p {
       margin: 0 auto;
-      max-width: 48ch;
-      font-size: 0.9rem;
+      max-width: 44ch;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .state-action {
+      margin-top: 14px;
     }
 
     .hidden {
       display: none !important;
     }
+
+    @media (max-width: 600px) {
+      .topbar-inner {
+        min-height: 48px;
+        gap: 8px;
+      }
+
+      .brand-sep,
+      .updated-meta {
+        display: none;
+      }
+
+      .filter-bar {
+        gap: 6px;
+      }
+
+      .search-wrap {
+        flex: 1 1 100%;
+      }
+    }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="topbar-inner">
+    <div class="container topbar-inner">
       <div class="brand">
-        <span class="pulse-dot" aria-hidden="true"></span>
-        <div>
-          <h1>Dubai Radar</h1>
-          <p class="brand-meta" id="updated-meta">Loading latest scan…</p>
-        </div>
+        <span class="status-dot" aria-hidden="true"></span>
+        <h1 class="brand-title">Dubai Radar</h1>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <p class="updated-meta mono" id="updated-meta">Loading…</p>
       </div>
-      <button type="button" class="refresh-btn" id="refresh-btn" aria-label="Reload data">
-        ↻ Refresh
-      </button>
+
+      <div class="topbar-actions">
+        <div class="segmented" role="tablist" aria-label="Radar sections">
+          <button
+            type="button"
+            role="tab"
+            id="tab-jobs"
+            class="seg-btn"
+            aria-selected="true"
+            aria-controls="panel-jobs"
+          >
+            Jobs <span class="seg-count" id="count-jobs">0</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-rooms"
+            class="seg-btn"
+            aria-selected="false"
+            aria-controls="panel-rooms"
+            tabindex="-1"
+          >
+            Rooms <span class="seg-count" id="count-rooms">0</span>
+          </button>
+        </div>
+
+        <button type="button" class="icon-btn" id="refresh-btn" aria-label="Reload data">
+          <span aria-hidden="true">↻</span>
+          <span id="refresh-label">Sync</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="app">
-    <section class="stats-grid" aria-label="Radar summary">
-      <div class="stat-card">
-        <div class="stat-label">Jobs Tracked</div>
-        <div class="stat-value accent" id="stat-jobs">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Weekly / Event Pay</div>
-        <div class="stat-value green" id="stat-weekly">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Rooms Tracked</div>
-        <div class="stat-value accent" id="stat-rooms">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Clean Rooms</div>
-        <div class="stat-value green" id="stat-clean-rooms">0</div>
-      </div>
-    </section>
+  <main class="container">
+    <section class="summary-strip" id="summary-strip" aria-label="Summary metrics"></section>
 
-    <div class="tabs" role="tablist" aria-label="Radar categories">
-      <button
-        type="button"
-        role="tab"
-        id="tab-jobs"
-        class="tab-btn"
-        aria-selected="true"
-        aria-controls="panel-jobs"
-      >
-        Jobs <span class="tab-count" id="count-jobs">0</span>
-      </button>
-      <button
-        type="button"
-        role="tab"
-        id="tab-rooms"
-        class="tab-btn"
-        aria-selected="false"
-        aria-controls="panel-rooms"
-        tabindex="-1"
-      >
-        Rooms <span class="tab-count" id="count-rooms">0</span>
-      </button>
-    </div>
-
-    <div class="controls">
-      <div class="controls-row">
+    <section class="filter-bar" aria-label="Filters and sorting">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
         <input
           type="search"
           id="search-input"
           class="search-input"
-          placeholder="Search title, company, area, metro…"
-          aria-label="Filter listings"
+          placeholder="Filter by title, company, area, metro…"
+          aria-label="Search listings"
         >
-        <select id="sort-select" class="sort-select" aria-label="Sort listings">
-          <option value="score">Sort: Top Score</option>
-          <option value="newest">Sort: Newest First</option>
-          <option value="rent-asc" id="opt-rent-asc" hidden>Sort: Lowest Rent</option>
-        </select>
       </div>
-      <div class="chips" id="filter-chips" role="group" aria-label="Quick filters"></div>
-    </div>
+
+      <div class="segmented" id="segment-filter" role="group" aria-label="Track or type filter"></div>
+
+      <button type="button" class="toggle-btn" id="primary-toggle" aria-pressed="false">
+        <span class="toggle-dot" aria-hidden="true"></span>
+        <span id="primary-toggle-label">Apply only</span>
+      </button>
+
+      <button type="button" class="toggle-btn" id="hide-dismissed-btn" aria-pressed="true">
+        <span class="toggle-dot" aria-hidden="true"></span>
+        <span>Hide dismissed</span>
+      </button>
+
+      <select id="sort-select" class="sort-select" aria-label="Sort listings">
+        <option value="score">Sort: Score</option>
+        <option value="newest">Sort: Newest</option>
+        <option value="rent-asc" id="opt-rent-asc" hidden>Sort: Lowest Rent</option>
+      </select>
+    </section>
 
     <section id="panel-jobs" role="tabpanel" aria-labelledby="tab-jobs">
       <div class="cards" id="jobs-list"></div>
@@ -659,54 +823,86 @@
 
   <script>
     (() => {
+      const STORAGE_KEY = "dubai-radar-user-state-v1";
+
+      function loadUserState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { applied: {}, dismissed: {} };
+          const parsed = JSON.parse(raw);
+          return {
+            applied: parsed && typeof parsed.applied === "object" && parsed.applied ? parsed.applied : {},
+            dismissed: parsed && typeof parsed.dismissed === "object" && parsed.dismissed ? parsed.dismissed : {},
+          };
+        } catch {
+          return { applied: {}, dismissed: {} };
+        }
+      }
+
+      function saveUserState(userState) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(userState));
+        } catch {
+          // Ignore storage quota or private-mode restrictions.
+        }
+      }
+
       const state = {
         activeTab: "jobs",
-        filter: "all",
+        segment: "all",
+        primaryToggle: false,
+        hideDismissed: true,
         query: "",
         sort: "score",
         data: { updated_at: null, jobs: [], rooms: [] },
+        user: loadUserState(),
         loading: false,
         error: null,
       };
 
-      const FILTERS = {
+      const SEGMENTS = {
         jobs: [
-          { id: "all", label: "All Jobs" },
-          { id: "weekly", label: "Weekly / Per-Event" },
-          { id: "tech", label: "Tech (Python/Flutter/AI/IT)" },
-          { id: "events", label: "Hospitality / Events" },
-          { id: "clean", label: "No Red Flags" },
+          { id: "all", label: "All" },
+          { id: "online", label: "Online" },
+          { id: "in_person", label: "In-Person" },
         ],
         rooms: [
-          { id: "all", label: "All Rooms" },
-          { id: "budget", label: "≤ 1,500 AED" },
-          { id: "bills", label: "Bills Included" },
-          { id: "private", label: "Private Room" },
-          { id: "clean", label: "No Red Flags" },
+          { id: "all", label: "All" },
+          { id: "budget", label: "≤ 1,500" },
+          { id: "bills", label: "Bills incl." },
+          { id: "private", label: "Private" },
         ],
       };
 
       const els = {
         updatedMeta: document.getElementById("updated-meta"),
         refreshBtn: document.getElementById("refresh-btn"),
-        statJobs: document.getElementById("stat-jobs"),
-        statWeekly: document.getElementById("stat-weekly"),
-        statRooms: document.getElementById("stat-rooms"),
-        statCleanRooms: document.getElementById("stat-clean-rooms"),
+        refreshLabel: document.getElementById("refresh-label"),
         countJobs: document.getElementById("count-jobs"),
         countRooms: document.getElementById("count-rooms"),
         tabJobs: document.getElementById("tab-jobs"),
         tabRooms: document.getElementById("tab-rooms"),
         panelJobs: document.getElementById("panel-jobs"),
         panelRooms: document.getElementById("panel-rooms"),
-        jobsList: document.getElementById("jobs-list"),
-        roomsList: document.getElementById("rooms-list"),
+        summaryStrip: document.getElementById("summary-strip"),
+        segmentFilter: document.getElementById("segment-filter"),
+        primaryToggle: document.getElementById("primary-toggle"),
+        primaryToggleLabel: document.getElementById("primary-toggle-label"),
+        hideDismissedBtn: document.getElementById("hide-dismissed-btn"),
         searchInput: document.getElementById("search-input"),
         sortSelect: document.getElementById("sort-select"),
         optRentAsc: document.getElementById("opt-rent-asc"),
-        filterChips: document.getElementById("filter-chips"),
+        jobsList: document.getElementById("jobs-list"),
+        roomsList: document.getElementById("rooms-list"),
         statusBox: document.getElementById("status-box"),
       };
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
 
       function safeHttpUrl(raw) {
         if (!raw || typeof raw !== "string") return null;
@@ -720,25 +916,41 @@
         }
       }
 
-      function el(tag, className, text) {
-        const node = document.createElement(tag);
-        if (className) node.className = className;
-        if (text !== undefined && text !== null) node.textContent = String(text);
-        return node;
+      function itemKey(item) {
+        return String(item.id || item.job_id || item.url || "").trim();
       }
 
-      function badge(text, variant = "") {
-        return el("span", variant ? `badge ${variant}` : "badge", text);
+      function getJobTrack(job) {
+        const explicit = String(job.track || "").trim().toLowerCase();
+        if (explicit === "online" || explicit === "in_person") return explicit;
+        const text = `${job.schedule || ""} ${job.title || ""}`;
+        return /\b(remote|work from home|online)\b/i.test(text) ? "online" : "in_person";
+      }
+
+      function getJobEligibility(job) {
+        const explicit = String(job.eligibility || "").trim().toLowerCase();
+        if (explicit === "apply" || explicit === "stretch") return explicit;
+        return null;
+      }
+
+      function scoreTierClass(score) {
+        const n = Number(score);
+        if (!Number.isFinite(n)) return "";
+        if (n >= 80) return "high";
+        if (n >= 65) return "mid";
+        return "";
       }
 
       function formatUpdatedAt(iso) {
-        if (!iso) return "Waiting for first scheduled scan";
+        if (!iso) return "No scan yet";
         const parsed = new Date(iso);
-        if (Number.isNaN(parsed.getTime())) return `Updated: ${iso}`;
+        if (Number.isNaN(parsed.getTime())) return String(iso);
         try {
           const fmt = new Intl.DateTimeFormat(undefined, {
-            dateStyle: "medium",
-            timeStyle: "short",
+            month: "short",
+            day: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
           });
           return `Updated ${fmt.format(parsed)}`;
         } catch {
@@ -746,239 +958,344 @@
         }
       }
 
-      function isWeeklyJob(job) {
-        const cadence = String(job.pay_cadence || "").toLowerCase();
-        return cadence === "weekly" || cadence === "per-event" || cadence === "bi-weekly";
-      }
-
-      function renderFilterChips() {
-        els.filterChips.replaceChildren();
-        for (const f of FILTERS[state.activeTab]) {
-          const btn = el("button", "chip", f.label);
-          btn.type = "button";
-          btn.setAttribute("aria-pressed", String(state.filter === f.id));
-          btn.addEventListener("click", () => {
-            state.filter = f.id;
-            renderFilterChips();
-            renderActiveList();
-          });
-          els.filterChips.appendChild(btn);
+      function appendMetaItem(row, node) {
+        if (row.childElementCount > 0) {
+          row.appendChild(el("span", "meta-dot", "·"));
         }
+        row.appendChild(node);
       }
 
-      function renderStats() {
+      function renderSummary() {
         const jobs = state.data.jobs || [];
         const rooms = state.data.rooms || [];
-        const weeklyCount = jobs.filter(isWeeklyJob).length;
-        const cleanRooms = rooms.filter(
-          (r) => !(Array.isArray(r.red_flags) && r.red_flags.length > 0)
-        ).length;
-
-        els.statJobs.textContent = String(jobs.length);
-        els.statWeekly.textContent = String(weeklyCount);
-        els.statRooms.textContent = String(rooms.length);
-        els.statCleanRooms.textContent = String(cleanRooms);
         els.countJobs.textContent = String(jobs.length);
         els.countRooms.textContent = String(rooms.length);
         els.updatedMeta.textContent = formatUpdatedAt(state.data.updated_at);
+
+        els.summaryStrip.replaceChildren();
+        const addMetric = (value, label, valueClass = "") => {
+          if (els.summaryStrip.childElementCount > 0) {
+            els.summaryStrip.appendChild(el("span", "summary-div", "·"));
+          }
+          const wrap = el("span", "summary-item");
+          wrap.appendChild(el("span", `summary-val ${valueClass}`.trim(), String(value)));
+          wrap.appendChild(document.createTextNode(label));
+          els.summaryStrip.appendChild(wrap);
+        };
+
+        if (state.activeTab === "jobs") {
+          const highCount = jobs.filter((j) => Number(j.score || 0) >= 80).length;
+          const onlineCount = jobs.filter((j) => getJobTrack(j) === "online").length;
+          const inPersonCount = jobs.length - onlineCount;
+          const appliedCount = jobs.filter((j) => state.user.applied[itemKey(j)]).length;
+          const dismissedCount = jobs.filter((j) => state.user.dismissed[itemKey(j)]).length;
+
+          addMetric(jobs.length, "matches");
+          addMetric(highCount, "scored 80+", highCount > 0 ? "emerald" : "");
+          addMetric(`${onlineCount} / ${inPersonCount}`, "online / in-person");
+          if (appliedCount > 0) addMetric(appliedCount, "applied", "emerald");
+          if (dismissedCount > 0) addMetric(dismissedCount, "dismissed");
+        } else {
+          const highCount = rooms.filter((r) => Number(r.score || 0) >= 80).length;
+          const budgetCount = rooms.filter((r) => {
+            const rent = Number(r.rent_aed || 0);
+            return rent > 0 && rent <= 1500;
+          }).length;
+          const billsCount = rooms.filter((r) => Boolean(r.bills_included)).length;
+          const dropCount = rooms.filter((r) => Boolean(r.previous_rent_aed)).length;
+
+          addMetric(rooms.length, "rooms");
+          addMetric(highCount, "scored 80+", highCount > 0 ? "emerald" : "");
+          addMetric(budgetCount, "≤ 1,500 AED");
+          addMetric(billsCount, "bills incl.");
+          if (dropCount > 0) addMetric(dropCount, "price drop", "emerald");
+        }
       }
 
-      function buildJobCard(job) {
-        const flags = Array.isArray(job.red_flags) ? job.red_flags.filter(Boolean) : [];
-        const card = el("article", flags.length ? "card has-flags" : "card");
-
-        const header = el("div", "card-header");
-        const titleWrap = el("div");
-        titleWrap.appendChild(el("h2", "card-title", job.title || "Untitled Role"));
-        const subParts = [job.company, job.source].filter(Boolean);
-        titleWrap.appendChild(el("p", "card-subtitle", subParts.join(" · ") || "Dubai / Remote"));
-
-        const scoreVal = Number.isFinite(Number(job.score)) ? Number(job.score) : 0;
-        const scoreTier = scoreVal >= 80 ? "high" : scoreVal >= 60 ? "mid" : "";
-        header.appendChild(titleWrap);
-        header.appendChild(el("span", `score-pill ${scoreTier}`.trim(), `${scoreVal}/100`));
-        card.appendChild(header);
-
-        const priceLine = el("div", "price-line");
-        priceLine.appendChild(el("span", "price-main", job.pay_aed || "Pay unspecified"));
-        card.appendChild(priceLine);
-
-        const badges = el("div", "badges");
-        if (job.category) badges.appendChild(badge(job.category, "accent"));
-        const cadence = String(job.pay_cadence || "unspecified").toLowerCase();
-        if (cadence === "weekly" || cadence === "per-event") {
-          badges.appendChild(badge(`⚡ ${cadence.replace("-", " ")} pay`, "green"));
-        } else if (cadence === "bi-weekly") {
-          badges.appendChild(badge("Bi-weekly pay", "purple"));
-        } else {
-          badges.appendChild(badge(`Cadence: ${cadence}`, "amber"));
-        }
-        card.appendChild(badges);
-
-        const meta = el("ul", "meta-list");
-        if (job.schedule) {
-          const li = el("li");
-          li.appendChild(el("strong", "", "Schedule: "));
-          li.appendChild(document.createTextNode(job.schedule));
-          meta.appendChild(li);
-        }
-        if (meta.childElementCount) card.appendChild(meta);
-
-        if (job.notes) {
-          card.appendChild(el("p", "notes", job.notes));
+      function renderSegments() {
+        els.segmentFilter.replaceChildren();
+        for (const seg of SEGMENTS[state.activeTab]) {
+          const btn = el("button", "seg-btn", seg.label);
+          btn.type = "button";
+          btn.setAttribute("aria-pressed", String(state.segment === seg.id));
+          btn.addEventListener("click", () => {
+            state.segment = seg.id;
+            renderSegments();
+            renderActiveList();
+          });
+          els.segmentFilter.appendChild(btn);
         }
 
-        if (flags.length) {
-          const flagBox = el("div", "flags-box");
-          for (const flag of flags) {
-            flagBox.appendChild(badge(`⚑ ${flag}`, "red"));
-          }
-          card.appendChild(flagBox);
-        }
+        els.primaryToggleLabel.textContent =
+          state.activeTab === "jobs" ? "Apply only" : "Price drops";
+        els.primaryToggle.setAttribute("aria-pressed", String(state.primaryToggle));
+        els.hideDismissedBtn.setAttribute("aria-pressed", String(state.hideDismissed));
+      }
+
+      function buildCardFooter(item, kind) {
+        const key = itemKey(item);
+        const isApplied = Boolean(key && state.user.applied[key]);
+        const isDismissed = Boolean(key && state.user.dismissed[key]);
 
         const footer = el("div", "card-footer");
         footer.appendChild(
-          el("span", "seen-date", job.first_seen ? `Seen ${job.first_seen}` : "")
+          el("span", "seen-meta", item.first_seen ? `Seen ${item.first_seen}` : "Seen recently")
         );
 
-        const href = safeHttpUrl(job.url);
-        const cta = el("a", href ? "cta-link" : "cta-link disabled", href ? "Apply / View ↗" : "No Direct Link");
-        if (href) {
-          cta.href = href;
-          cta.target = "_blank";
-          cta.rel = "noopener noreferrer";
-        }
-        footer.appendChild(cta);
-        card.appendChild(footer);
+        const actions = el("div", "card-actions");
 
+        const appliedLabel = kind === "job" ? "Applied" : "Saved";
+        const appliedBtn = el(
+          "button",
+          `ghost-btn ${isApplied ? "active-applied" : ""}`.trim(),
+          isApplied ? `✓ ${appliedLabel}` : appliedLabel
+        );
+        appliedBtn.type = "button";
+        appliedBtn.setAttribute("aria-pressed", String(isApplied));
+        appliedBtn.addEventListener("click", () => {
+          if (!key) return;
+          if (state.user.applied[key]) {
+            delete state.user.applied[key];
+          } else {
+            state.user.applied[key] = true;
+            delete state.user.dismissed[key];
+          }
+          saveUserState(state.user);
+          renderSummary();
+          renderActiveList();
+        });
+        actions.appendChild(appliedBtn);
+
+        const dismissBtn = el(
+          "button",
+          `ghost-btn ${isDismissed ? "active-dismissed" : ""}`.trim(),
+          isDismissed ? "Restore" : "Dismiss"
+        );
+        dismissBtn.type = "button";
+        dismissBtn.setAttribute("aria-pressed", String(isDismissed));
+        dismissBtn.addEventListener("click", () => {
+          if (!key) return;
+          if (state.user.dismissed[key]) {
+            delete state.user.dismissed[key];
+          } else {
+            state.user.dismissed[key] = true;
+          }
+          saveUserState(state.user);
+          renderSummary();
+          renderActiveList();
+        });
+        actions.appendChild(dismissBtn);
+
+        const href = safeHttpUrl(item.url);
+        const openLink = el(
+          "a",
+          href ? "open-btn" : "open-btn disabled",
+          href ? "Open ↗" : "No link"
+        );
+        if (href) {
+          openLink.href = href;
+          openLink.target = "_blank";
+          openLink.rel = "noopener noreferrer";
+        }
+        actions.appendChild(openLink);
+
+        footer.appendChild(actions);
+        return footer;
+      }
+
+      function buildJobCard(job) {
+        const key = itemKey(job);
+        const isApplied = Boolean(key && state.user.applied[key]);
+        const isDismissed = Boolean(key && state.user.dismissed[key]);
+
+        const cardClasses = ["card"];
+        if (isApplied) cardClasses.push("is-applied");
+        if (isDismissed) cardClasses.push("is-dismissed");
+        const card = el("article", cardClasses.join(" "));
+
+        // Header
+        const header = el("div", "card-header");
+        const titleGroup = el("div", "card-title-group");
+        titleGroup.appendChild(el("h2", "card-title", job.title || "Untitled Role"));
+        const subParts = [job.company, job.source].filter(Boolean);
+        titleGroup.appendChild(el("p", "card-subtitle", subParts.join(" · ") || "Dubai / UAE"));
+
+        const scoreVal = Number.isFinite(Number(job.score)) ? Number(job.score) : 0;
+        header.appendChild(titleGroup);
+        header.appendChild(
+          el("span", `score-badge ${scoreTierClass(scoreVal)}`.trim(), String(scoreVal))
+        );
+        card.appendChild(header);
+
+        // Inline Metadata Row
+        const metaRow = el("div", "meta-row");
+        const payRaw = String(job.pay_aed || "").trim() || "Pay unspecified";
+        const cadence = String(job.pay_cadence || "").trim().toLowerCase();
+        const payLabel =
+          cadence && cadence !== "unspecified"
+            ? `${payRaw} (${cadence.replace("-", " ")})`
+            : payRaw;
+        appendMetaItem(metaRow, el("span", "meta-pay", payLabel));
+
+        const track = getJobTrack(job);
+        appendMetaItem(metaRow, el("span", "pill", track === "online" ? "Online" : "In-Person"));
+
+        const eligibility = getJobEligibility(job);
+        if (eligibility === "apply") {
+          appendMetaItem(metaRow, el("span", "pill emerald", "Apply"));
+        } else if (eligibility === "stretch") {
+          appendMetaItem(metaRow, el("span", "pill amber", "Stretch"));
+        } else if (job.category) {
+          appendMetaItem(metaRow, el("span", "pill", job.category));
+        }
+
+        if (job.schedule) {
+          appendMetaItem(metaRow, el("span", "meta-text", job.schedule));
+        }
+        card.appendChild(metaRow);
+
+        // Summary Body directly on card surface
+        const summaryText = String(job.why_fit || job.notes || "").trim();
+        if (summaryText) {
+          card.appendChild(el("p", "card-body", summaryText));
+        }
+
+        // Subtle single-line muted rose red-flag note
+        const flags = Array.isArray(job.red_flags) ? job.red_flags.filter(Boolean) : [];
+        if (flags.length) {
+          const note = el("p", "flag-note");
+          note.appendChild(el("span", "flag-dot"));
+          note.appendChild(document.createTextNode(flags.join(" · ")));
+          card.appendChild(note);
+        }
+
+        card.appendChild(buildCardFooter(job, "job"));
         return card;
       }
 
       function buildRoomCard(room) {
-        const flags = Array.isArray(room.red_flags) ? room.red_flags.filter(Boolean) : [];
-        const card = el("article", flags.length ? "card has-flags" : "card");
+        const key = itemKey(room);
+        const isApplied = Boolean(key && state.user.applied[key]);
+        const isDismissed = Boolean(key && state.user.dismissed[key]);
 
+        const cardClasses = ["card"];
+        if (isApplied) cardClasses.push("is-applied");
+        if (isDismissed) cardClasses.push("is-dismissed");
+        const card = el("article", cardClasses.join(" "));
+
+        // Header
         const header = el("div", "card-header");
-        const titleWrap = el("div");
-        titleWrap.appendChild(el("h2", "card-title", room.title || room.area || "Dubai Room"));
+        const titleGroup = el("div", "card-title-group");
+        titleGroup.appendChild(el("h2", "card-title", room.title || room.area || "Dubai Room"));
         const subParts = [room.area, room.source].filter(Boolean);
-        titleWrap.appendChild(el("p", "card-subtitle", subParts.join(" · ") || "Dubai"));
+        titleGroup.appendChild(el("p", "card-subtitle", subParts.join(" · ") || "Dubai"));
 
         const scoreVal = Number.isFinite(Number(room.score)) ? Number(room.score) : 0;
-        const scoreTier = scoreVal >= 80 ? "high" : scoreVal >= 60 ? "mid" : "";
-        header.appendChild(titleWrap);
-        header.appendChild(el("span", `score-pill ${scoreTier}`.trim(), `${scoreVal}/100`));
+        header.appendChild(titleGroup);
+        header.appendChild(
+          el("span", `score-badge ${scoreTierClass(scoreVal)}`.trim(), String(scoreVal))
+        );
         card.appendChild(header);
 
-        const priceLine = el("div", "price-line");
+        // Inline Metadata Row
+        const metaRow = el("div", "meta-row");
         const rentNum = Number(room.rent_aed);
-        const rentText = Number.isFinite(rentNum) && rentNum > 0
-          ? `${rentNum.toLocaleString()} AED/mo`
-          : "Rent unspecified";
-        priceLine.appendChild(el("span", "price-main", rentText));
-        if (room.previous_rent_aed) {
-          priceLine.appendChild(
-            el("span", "price-old", `${Number(room.previous_rent_aed).toLocaleString()} AED`)
-          );
-          priceLine.appendChild(badge("↓ Price Drop", "green"));
-        }
-        card.appendChild(priceLine);
+        const rentText =
+          Number.isFinite(rentNum) && rentNum > 0
+            ? `${rentNum.toLocaleString()} AED/mo`
+            : "Rent unspecified";
+        appendMetaItem(metaRow, el("span", "meta-pay", rentText));
 
-        const badges = el("div", "badges");
+        if (room.previous_rent_aed) {
+          metaRow.appendChild(
+            el("span", "meta-old-rent", `${Number(room.previous_rent_aed).toLocaleString()}`)
+          );
+          metaRow.appendChild(el("span", "pill emerald", "↓ Price drop"));
+        }
+
         const typeLabel =
           room.room_type === "private_room" ? "Private Room" : "Closed Partition";
-        badges.appendChild(badge(typeLabel, room.room_type === "private_room" ? "purple" : "accent"));
-        badges.appendChild(
+        appendMetaItem(metaRow, el("span", "pill", typeLabel));
+
+        appendMetaItem(
+          metaRow,
           room.bills_included
-            ? badge("✓ Bills Included", "green")
-            : badge("⚠ Check Bills", "amber")
+            ? el("span", "pill emerald", "Bills incl.")
+            : el("span", "pill amber", "Check bills")
         );
-        if (!flags.length) {
-          badges.appendChild(badge("✓ No Red Flags", "green"));
-        }
-        card.appendChild(badges);
 
-        const meta = el("ul", "meta-list");
-        const metroLi = el("li");
-        metroLi.appendChild(el("strong", "", "Metro: "));
-        const walkText =
-          room.walk_mins !== null && room.walk_mins !== undefined
-            ? ` (~${room.walk_mins} min walk)`
-            : "";
-        metroLi.appendChild(
-          document.createTextNode(`${room.nearest_metro || "Check station"}${walkText}`)
-        );
-        meta.appendChild(metroLi);
-
-        const costLi = el("li");
-        costLi.appendChild(el("strong", "", "Deposit / Comm.: "));
-        costLi.appendChild(
-          document.createTextNode(
-            `${room.deposit_aed || "unspecified"} · Comm: ${room.commission_aed || "unspecified"}`
-          )
-        );
-        meta.appendChild(costLi);
-        card.appendChild(meta);
-
-        if (room.notes) {
-          card.appendChild(el("p", "notes", room.notes));
+        if (room.nearest_metro) {
+          const walk =
+            room.walk_mins !== null && room.walk_mins !== undefined
+              ? ` (${room.walk_mins}m walk)`
+              : "";
+          appendMetaItem(metaRow, el("span", "meta-text", `${room.nearest_metro}${walk}`));
         }
 
-        if (flags.length) {
-          const flagBox = el("div", "flags-box");
-          for (const flag of flags) {
-            flagBox.appendChild(badge(`⚑ ${flag}`, "red"));
+        const depositVal = String(room.deposit_aed || "").trim();
+        const commVal = String(room.commission_aed || "").trim();
+        if (
+          (depositVal && depositVal.toLowerCase() !== "unspecified") ||
+          (commVal && commVal.toLowerCase() !== "unspecified")
+        ) {
+          const parts = [];
+          if (depositVal && depositVal.toLowerCase() !== "unspecified") {
+            parts.push(`Dep: ${depositVal}`);
           }
-          card.appendChild(flagBox);
+          if (commVal && commVal.toLowerCase() !== "unspecified") {
+            parts.push(`Comm: ${commVal}`);
+          }
+          appendMetaItem(metaRow, el("span", "meta-text", parts.join(" · ")));
+        }
+        card.appendChild(metaRow);
+
+        // Body
+        if (room.notes) {
+          card.appendChild(el("p", "card-body", room.notes));
         }
 
-        const footer = el("div", "card-footer");
-        footer.appendChild(
-          el("span", "seen-date", room.first_seen ? `Seen ${room.first_seen}` : "")
-        );
-
-        const href = safeHttpUrl(room.url);
-        const cta = el("a", href ? "cta-link" : "cta-link disabled", href ? "Open Listing ↗" : "No Direct Link");
-        if (href) {
-          cta.href = href;
-          cta.target = "_blank";
-          cta.rel = "noopener noreferrer";
+        // Subtle single-line muted rose red-flag note
+        const flags = Array.isArray(room.red_flags) ? room.red_flags.filter(Boolean) : [];
+        if (flags.length) {
+          const note = el("p", "flag-note");
+          note.appendChild(el("span", "flag-dot"));
+          note.appendChild(document.createTextNode(flags.join(" · ")));
+          card.appendChild(note);
         }
-        footer.appendChild(cta);
-        card.appendChild(footer);
 
+        card.appendChild(buildCardFooter(room, "room"));
         return card;
       }
 
       function filterAndSortJobs(jobs) {
         const q = state.query.trim().toLowerCase();
         const filtered = jobs.filter((job) => {
-          const cat = String(job.category || "").toLowerCase();
-          const flags = Array.isArray(job.red_flags) ? job.red_flags.filter(Boolean) : [];
-          if (state.filter === "weekly" && !isWeeklyJob(job)) return false;
-          if (
-            state.filter === "tech" &&
-            !/(python|flutter|ai|it|tech|dev|support)/.test(cat)
-          ) {
-            return false;
+          const key = itemKey(job);
+          if (state.hideDismissed && key && state.user.dismissed[key]) return false;
+
+          const track = getJobTrack(job);
+          if (state.segment === "online" && track !== "online") return false;
+          if (state.segment === "in_person" && track !== "in_person") return false;
+
+          if (state.primaryToggle) {
+            const elig = getJobEligibility(job);
+            if (elig && elig !== "apply") return false;
+            if (!elig && Number(job.score || 0) < 75) return false;
           }
-          if (
-            state.filter === "events" &&
-            !/(hospitality|event|promo|usher)/.test(cat)
-          ) {
-            return false;
-          }
-          if (state.filter === "clean" && flags.length > 0) return false;
 
           if (!q) return true;
+          const flags = Array.isArray(job.red_flags) ? job.red_flags.filter(Boolean) : [];
           const haystack = [
             job.title,
             job.company,
             job.category,
+            job.track,
+            job.eligibility,
             job.pay_aed,
             job.pay_cadence,
             job.schedule,
             job.source,
+            job.why_fit,
             job.notes,
             ...flags,
           ]
@@ -1005,14 +1322,17 @@
       function filterAndSortRooms(rooms) {
         const q = state.query.trim().toLowerCase();
         const filtered = rooms.filter((room) => {
-          const flags = Array.isArray(room.red_flags) ? room.red_flags.filter(Boolean) : [];
+          const key = itemKey(room);
+          if (state.hideDismissed && key && state.user.dismissed[key]) return false;
+
           const rent = Number(room.rent_aed || 0);
-          if (state.filter === "budget" && !(rent > 0 && rent <= 1500)) return false;
-          if (state.filter === "bills" && !room.bills_included) return false;
-          if (state.filter === "private" && room.room_type !== "private_room") return false;
-          if (state.filter === "clean" && flags.length > 0) return false;
+          if (state.segment === "budget" && !(rent > 0 && rent <= 1500)) return false;
+          if (state.segment === "bills" && !room.bills_included) return false;
+          if (state.segment === "private" && room.room_type !== "private_room") return false;
+          if (state.primaryToggle && !room.previous_rent_aed) return false;
 
           if (!q) return true;
+          const flags = Array.isArray(room.red_flags) ? room.red_flags.filter(Boolean) : [];
           const haystack = [
             room.title,
             room.area,
@@ -1049,8 +1369,22 @@
         });
       }
 
-      function showStatus(title, message) {
+      function showStatus(title, message, showReset = false) {
         els.statusBox.replaceChildren(el("h2", "", title), el("p", "", message));
+        if (showReset) {
+          const btn = el("button", "icon-btn state-action", "Reset filters");
+          btn.type = "button";
+          btn.addEventListener("click", () => {
+            state.segment = "all";
+            state.primaryToggle = false;
+            state.hideDismissed = false;
+            state.query = "";
+            els.searchInput.value = "";
+            renderSegments();
+            renderActiveList();
+          });
+          els.statusBox.appendChild(btn);
+        }
         els.statusBox.classList.remove("hidden");
       }
 
@@ -1059,10 +1393,15 @@
       }
 
       function renderActiveList() {
+        if (state.loading && !state.data.jobs.length && !state.data.rooms.length) {
+          showStatus("Loading radar state…", "Fetching latest data/state.json.");
+          return;
+        }
+
         if (state.error) {
           els.jobsList.replaceChildren();
           els.roomsList.replaceChildren();
-          showStatus("Could not load data/state.json", state.error);
+          showStatus("Unable to load data/state.json", state.error);
           return;
         }
 
@@ -1076,16 +1415,17 @@
 
         if (!sourceItems.length) {
           showStatus(
-            isJobs ? "No jobs scanned yet" : "No rooms scanned yet",
-            "Trigger the Daily Dubai Radar GitHub Action (Actions → Daily Dubai Radar → Run workflow) or wait for the 08:00 AM Dubai scheduled run."
+            isJobs ? "No jobs tracked yet" : "No rooms tracked yet",
+            "Run the Daily Dubai Radar GitHub Action or wait for the 08:00 AM Dubai scheduled scan."
           );
           return;
         }
 
         if (!items.length) {
           showStatus(
-            "No matches for current filters",
-            "Clear your search text or switch back to the All filter to view all tracked listings."
+            "No matching listings",
+            "Adjust your search, track filter, or dismissed toggle to view other results.",
+            true
           );
           return;
         }
@@ -1100,7 +1440,8 @@
 
       function switchTab(nextTab) {
         state.activeTab = nextTab;
-        state.filter = "all";
+        state.segment = "all";
+        state.primaryToggle = false;
         if (nextTab === "jobs" && state.sort === "rent-asc") {
           state.sort = "score";
           els.sortSelect.value = "score";
@@ -1116,7 +1457,8 @@
         els.panelJobs.classList.toggle("hidden", !isJobs);
         els.panelRooms.classList.toggle("hidden", isJobs);
 
-        renderFilterChips();
+        renderSummary();
+        renderSegments();
         renderActiveList();
       }
 
@@ -1125,11 +1467,11 @@
         state.loading = true;
         state.error = null;
         els.refreshBtn.disabled = true;
-        els.refreshBtn.textContent = "↻ Loading…";
+        els.refreshLabel.textContent = "Syncing…";
+        renderActiveList();
 
         try {
-          const url = `./data/state.json?t=${Date.now()}`;
-          const res = await fetch(url, { cache: "no-store" });
+          const res = await fetch(`./data/state.json?t=${Date.now()}`, { cache: "no-store" });
           if (!res.ok) {
             throw new Error(`HTTP ${res.status} fetching data/state.json`);
           }
@@ -1140,12 +1482,12 @@
             rooms: Array.isArray(json.rooms) ? json.rooms : [],
           };
         } catch (err) {
-          state.error = `${err.message}. If opening index.html directly via file://, serve it over GitHub Pages or a local HTTP server.`;
+          state.error = `${err.message}. Serve over GitHub Pages or a local HTTP server rather than file://.`;
         } finally {
           state.loading = false;
           els.refreshBtn.disabled = false;
-          els.refreshBtn.textContent = "↻ Refresh";
-          renderStats();
+          els.refreshLabel.textContent = "Sync";
+          renderSummary();
           renderActiveList();
         }
       }
@@ -1163,6 +1505,18 @@
         });
       });
 
+      els.primaryToggle.addEventListener("click", () => {
+        state.primaryToggle = !state.primaryToggle;
+        els.primaryToggle.setAttribute("aria-pressed", String(state.primaryToggle));
+        renderActiveList();
+      });
+
+      els.hideDismissedBtn.addEventListener("click", () => {
+        state.hideDismissed = !state.hideDismissed;
+        els.hideDismissedBtn.setAttribute("aria-pressed", String(state.hideDismissed));
+        renderActiveList();
+      });
+
       els.searchInput.addEventListener("input", (e) => {
         state.query = e.target.value;
         renderActiveList();
@@ -1175,7 +1529,8 @@
 
       els.refreshBtn.addEventListener("click", loadState);
 
-      renderFilterChips();
+      renderSummary();
+      renderSegments();
       loadState();
     })();
   </script>
