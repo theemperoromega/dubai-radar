@@ -205,6 +205,125 @@
   ],
   "rooms": [
     {
+      "id": "room-20261227-al-rigga-deira-dubai-al-rigga-metro",
+      "title": "Fully Closed Partition with Window & Balcony – Near Metro (Al Rigga)",
+      "room_type": "closed_partition",
+      "area": "Al Rigga, Deira, Dubai",
+      "nearest_metro": "Al Rigga Metro (Red Line)",
+      "walk_mins": null,
+      "rent_aed": 1099,
+      "bills_included": true,
+      "deposit_aed": "200 (refund terms unspecified)",
+      "commission_aed": "unspecified",
+      "red_flags": [
+        "Commission not disclosed",
+        "Exact walking time to Metro not stated",
+        "Deposit refund terms unspecified",
+        "Headline price may vary between solo and couple occupancy"
+      ],
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHle1KOmD3g6IiPF54IHXGpIT-6VZBlX3S9jZYq2QVFks_98ijfrydQ-J-K1MDPhJ_5o4-2pYSKMl5SDBKcjPp1cnZUmDLQ8ogwIGpOMlFZfer0fxyo_D7g_FgBkDh15NXffssyDpatfsC08tS7ny6Ek4cWDYxxFR5jtkbUGnNsxkOpjQiOvY5A6pE0oSWT9eUi8z7Of5XfbNhPJF8D8JaBUHbCbQY5-QFwdg0BtXJ1bZnT-Npm1PBeO45twNMuMjE_1I4iDA==",
+      "source": "dubizzle",
+      "first_seen": "2026-12-27",
+      "score": 88,
+      "status": "new",
+      "notes": "Fully closed partition with own door, window, and balcony; includes DEWA, chiller, 250 Mbps Wi-Fi, cleaning, maintenance, and drinking water. Ask: (1) Confirm exact building & walk time to Al Rigga Metro, (2) Confirm 1,099 AED applies to solo occupancy with zero commission, (3) Confirm total tenants per bathroom."
+    },
+    {
+      "id": "room-20261227-discovery-gardens-dubai-discovery-ga",
+      "title": "[PRICE DROP] Very Clean & Quiet Single Partition – 5 Min to DG Metro",
+      "room_type": "closed_partition",
+      "area": "Discovery Gardens, Dubai",
+      "nearest_metro": "Discovery Gardens Metro (Red Line)",
+      "walk_mins": 5,
+      "rent_aed": 1449,
+      "bills_included": true,
+      "deposit_aed": "500 (refund terms unspecified)",
+      "commission_aed": "unspecified",
+      "red_flags": [
+        "Commission not disclosed",
+        "Listing notes map shows 10 min walk vs claimed 5 min",
+        "No window or balcony mentioned"
+      ],
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHhZF-DLO6PaFXJwaHcpMOH2CjUSo9Frzmrx2_NmKpMG7lfW_uHrSl038nS6P_frsI1C2fDiYfbH9XFDLDDYTDUPSmWVZzLae6iynXMZwJ6orUp09YdIZBYslZGCxsk5VC31MI0AyEEAjswY9jFyLWzuSPY-8yXk8dmNuCsgO9Mkmk-WU4apGIn_MZ86DhQguLTWeXRl4se-UzrT0ACx9hE3Lj_UDOdo76XG-AM1REogga5M6h017gw4luEN2uxut698qF0_xs=",
+      "source": "dubizzle",
+      "first_seen": "2026-12-27",
+      "score": 84,
+      "status": "new",
+      "notes": "Updated Dec 23, 2026 at 1,449 AED (50 AED below prior 1,499 AED listing by same poster). All bills included, 1000 Mbps Wi-Fi, daily 2x cleaning, 3 bathrooms, kitchen appliances, pool/jacuzzi access. Ask: (1) Confirm zero commission and written deposit refund terms, (2) Confirm full-height lockable door, (3) Verify exact building number."
+    },
+    {
+      "id": "room-20261227-discovery-gardens-street-2-tilal-al",
+      "title": "Big Partition in Discovery Gardens – Near The Gardens Metro",
+      "room_type": "closed_partition",
+      "area": "Discovery Gardens Street 2 / Tilal Al Furjan, Dubai",
+      "nearest_metro": "The Gardens Metro (Red Line)",
+      "walk_mins": null,
+      "rent_aed": 1500,
+      "bills_included": true,
+      "deposit_aed": "200 (refund terms unspecified)",
+      "commission_aed": "unspecified",
+      "red_flags": [
+        "Commission not disclosed",
+        "Location tag says Tilal Al Furjan while text states Discovery Gardens Street 2",
+        "Exact walk time to Metro not specified",
+        "No window or balcony"
+      ],
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG6PfIGoJhoZjQsqgnH0XRm-YMyGYFIfQ_AORntBZhLq_zOiE2-P6tO7Um8Vjtdd1WNnp850pIqjxYl0Uz9VNI8UkwAE_1KzdzHgH80WBYLNOUu1zSHR23tdo-WuwlZsaCwYVQzjFCMLu_Oac2gYmhEzXQRPGnIyrecPwzPqF_mdJ7RKK4hElJKQf4ITxn8za4bke6iurjKA6KqQhfbDdonkN6nPTBZryMc095rPhV9G3_R-0ygzIP1ZonYCu480mLu7vzNWmE=",
+      "source": "dubizzle",
+      "first_seen": "2026-12-27",
+      "score": 81,
+      "status": "new",
+      "notes": "Includes DEWA, AC, gas, Wi-Fi, cleaning, and washing machine. Ask: (1) Confirm exact building address on Street 2 and walk time to The Gardens Metro, (2) Confirm lockable solid door, (3) Confirm zero commission and deposit refund conditions."
+    },
+    {
+      "id": "room-20261227-al-barsha-1-al-barsha-dubai-mall-of",
+      "title": "New Private Partition Room in Al Barsha 1 – Near MOE Metro",
+      "room_type": "closed_partition",
+      "area": "Al Barsha 1, Al Barsha, Dubai",
+      "nearest_metro": "Mall of the Emirates Metro (Red Line)",
+      "walk_mins": null,
+      "rent_aed": 1600,
+      "bills_included": true,
+      "deposit_aed": "200 (refund terms unspecified)",
+      "commission_aed": "unspecified",
+      "red_flags": [
+        "Commission not disclosed",
+        "DEWA, chiller, and Wi-Fi not individually itemized in description",
+        "Exact walk time to MOE Metro not stated",
+        "No balcony or window mentioned"
+      ],
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEgodsn-j9wH-XWor53L-rEwnsJ91BVzx_u-lE0uHToqrfWSx1z7yawgUGaOO3ahN4Zo44rhIQ_8DSaGg_jpLFxxaxWwzC-0FzZzeTDrSEklfnzBpIU1fKJXrILsAdybIQkLY3y2GQpZ99o8YRhEAZ7edv1pSBUNqguwG4e7NCBDiy4XN6rExDH3KdthJzpYWs3i8qh8NJRW5nK8zLu3LuiPIlUp39bgTaBeKATkm8xua_BV9LUWJE4HwjsXE9Fi_I4hRUWX5s=",
+      "source": "dubizzle",
+      "first_seen": "2026-12-27",
+      "score": 78,
+      "status": "new",
+      "notes": "New private partition with daily cleaning, large kitchen with dining area, and 2 washrooms. Tagged All Bills Included. Ask: (1) Confirm DEWA, chiller, and Wi-Fi are all included with no caps, (2) Confirm exact walk time to MOE Metro, (3) Confirm solid lockable door and zero commission."
+    },
+    {
+      "id": "room-20261227-al-nahda-1-al-nahda-dubai-dubai-stad",
+      "title": "Partition Room Near Stadium Metro – Al Nahda 1",
+      "room_type": "closed_partition",
+      "area": "Al Nahda 1, Al Nahda (Dubai), Dubai",
+      "nearest_metro": "Stadium Metro (Green Line)",
+      "walk_mins": null,
+      "rent_aed": 1200,
+      "bills_included": true,
+      "deposit_aed": "200 (refund terms unspecified)",
+      "commission_aed": "unspecified",
+      "red_flags": [
+        "Chiller/AC inclusion not explicitly confirmed",
+        "Commission not disclosed",
+        "Exact walk time to Stadium Metro not specified",
+        "Listing specifies couples or 2 persons — confirm solo occupancy terms"
+      ],
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEOUtX9K1calS_Q3PaE3Z5ZueiliSjMbCkaqEuG-aHVgWpeEdKQonWFLeG1rmoSnnlEoiIOW4anHG5NWx12q7a-ChIXW2WsjLGwBCMK4k2DS2fzKm61NEnDQNIbZwWsnByjTKDBp4mM6xaJPdg1CN3FiyvyX-8E2NTaVwIrqdFEktQNKl51Rw1zGKGpHIjJCpxoH_1snaQ2_ns3qduQ1N6A7HuC4pwjqm7Eu4YCCXo-kTGShype3RsCPyRg0Be24Hahq32gg==",
+      "source": "dubizzle",
+      "first_seen": "2026-12-27",
+      "score": 76,
+      "status": "new",
+      "notes": "Rent includes DEWA, gas, and Wi-Fi; balcony included. Ask: (1) Confirm chiller/AC is included in the 1,200 AED rent, (2) Confirm whether partition is fully closed with a lockable door, (3) Confirm building name and exact walk time to Stadium Metro."
+    },
+    {
       "id": "room-20261226-discovery-gardens-dubai-al-furjan-me",
       "title": "Spacious & Private Closed Partition – 2 Min to Al Furjan Metro",
       "room_type": "closed_partition",
@@ -757,6 +876,6 @@
       "notes": "Fully furnished single partition marketed as 1,700 AED all inclusive near DIP Metro. Ask: (1) Is this unit still available? (2) What is the exact security deposit and commission (if any)? (3) Exact walking minutes to DIP Metro Station?"
     }
   ],
-  "updated_at": "2026-12-26T14:50:14+04:00",
+  "updated_at": "2026-12-27T14:57:57+04:00",
   "seen_job_ids": []
 }
