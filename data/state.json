@@ -205,6 +205,213 @@
   ],
   "rooms": [
     {
+      "id": "room-20261228-hor-al-anz-east-deira-dubai-al-qiyad",
+      "title": "Spacious Partition in Front of Al Qiyadah Metro Station",
+      "room_type": "closed_partition",
+      "area": "Hor Al Anz East, Deira, Dubai",
+      "nearest_metro": "Al Qiyadah Metro (Green Line)",
+      "walk_mins": 2,
+      "rent_aed": 1300,
+      "bills_included": true,
+      "deposit_aed": "300 (refund terms unspecified)",
+      "commission_aed": "unspecified",
+      "red_flags": [
+        "Deposit refund terms and notice period not stated in snippet",
+        "Commission/broker fee not explicitly confirmed as 0",
+        "Chiller/AC not explicitly separated from DEWA mention"
+      ],
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFIq4aDN-4ajkvTgaB50SF-2Jei38-FPBSqDK5vogEzu1368_bgi7kXq4VHHAQs-19KiF13kVAOmdwpxMgbyBWON2wI4-Wgu8cWogUEpPmHGDj1Dageb4uxROcdakBQ-D0khKjqUVruFo91eWhhcQu8ek6FWNcO0ULGRd03gcJR3lWuKtpdWzXqDcOIO9Ks_kHQIJbTbYndZlQrLdS3Lewn6wCThjYJNZbiJyh6t43EPgGiLZda6ELsSCYOUIEtADKifSMKQQ==",
+      "source": "dubizzle",
+      "first_seen": "2026-12-28",
+      "score": 88,
+      "status": "new",
+      "notes": "Posted Dec 19, 2026. Rent 1,300 AED, deposit 300 AED, includes DEWA, Wi-Fi, gas, and regular cleaning directly opposite Al Qiyadah Metro. Ask: Is it a full-height closed partition with lock and window, and how many tenants share the bathroom?"
+    },
+    {
+      "id": "room-20261228-discovery-gardens-dubai-the-gardens",
+      "title": "Amazing Partition Near The Gardens Metro (Daily Cleaning)",
+      "room_type": "closed_partition",
+      "area": "Discovery Gardens, Dubai",
+      "nearest_metro": "The Gardens Metro (Red Line)",
+      "walk_mins": 5,
+      "rent_aed": 1300,
+      "bills_included": false,
+      "deposit_aed": "300 (refund terms unspecified)",
+      "commission_aed": "unspecified",
+      "red_flags": [
+        "Excluded/unconfirmed bills: snippet does not explicitly confirm DEWA, chiller, and Wi-Fi are included",
+        "Commission not specified",
+        "No balcony and no window mentioned; male tenants preferred"
+      ],
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGnq8rYArhktqRowR1zn1o7073c8Voc9Tmr97HMxwL6Df9bnP8lRtWqi9ieTAZyutlvPZGduXmWOUf5UwIM3-DwfBcs8yhiUKtlAg0mJ2R1nfg_MLQOvFKt9BUcDHPkZIPjZ3dlYxGcZoxV-OIsamfpUCX4Yq5FpecHHRQebNRhCiT-SCY52egiyMgapgLTw0xVomKIwhV_AtYKaVJKNrJ2vw36aPB48HTMvSo6elmG0KMXLo8z4RauJoxkxE92qROVMfxz",
+      "source": "dubizzle",
+      "first_seen": "2026-12-28",
+      "score": 79,
+      "status": "new",
+      "notes": "1,300 AED/mo with 300 AED deposit and daily cleaning; shared bathroom, male tenants preferred. Ask: Are DEWA, chiller, and Wi-Fi all included in 1,300 AED? Confirm door lock and ventilation before viewing."
+    },
+    {
+      "id": "room-20261228-mohammad-rafi-building-al-barsha-1-d",
+      "title": "Executive Partition in Mohammad Rafi Building, Al Barsha 1",
+      "room_type": "closed_partition",
+      "area": "Mohammad Rafi Building, Al Barsha 1, Dubai",
+      "nearest_metro": "Mall of the Emirates Metro (Red Line)",
+      "walk_mins": 8,
+      "rent_aed": 1499,
+      "bills_included": false,
+      "deposit_aed": "300 (refund terms unspecified)",
+      "commission_aed": "unspecified",
+      "red_flags": [
+        "Excluded/unconfirmed bills: snippet does not confirm DEWA, chiller, and Wi-Fi inclusion",
+        "Multiple duplicate listings for same building show conflicting prices (800, 1,499, 2,399, 4,499 AED) — potential bait-and-switch",
+        "Commission not disclosed"
+      ],
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEG3dHsWH5yj5Jl5QW7I1EKSzNYbBIhXC1AjoachQIU3LyLRhlHcwU6KpkdLjIHxCNzfqVe0IVsUFyy4AOpdPkvRMSvClOB0FDwzHXf1JatN7zUeNyzYMrR-aoXg1lPFP_KZix1BzdplgOiMDNFWF7KTb2Ddr1YuKg8K5j8o835R3vCZsXL2m0To85233p5-CTVAoamVRR138nYwvD3e9k3kM3fSbNW3PF34n1cJcqMAKDcY66DiDH2DTGtdarP2Ax77WMt",
+      "source": "dubizzle",
+      "first_seen": "2026-12-28",
+      "score": 76,
+      "status": "new",
+      "notes": "Posted Dec 27, 2026. Rent 1,499 AED, deposit 300 AED, no balcony or attached bath. Ask: Confirm exact unit price is 1,499 AED (not bedspace) and whether DEWA, chiller, and Wi-Fi are included."
+    },
+    {
+      "id": "room-20261228-building-186-mogul-cluster-discovery",
+      "title": "Beautiful New Partition Near Discovery Gardens Metro (Bldg 186)",
+      "room_type": "closed_partition",
+      "area": "Building 186, Mogul Cluster, Discovery Gardens, Dubai",
+      "nearest_metro": "Discovery Gardens Metro (Red Line)",
+      "walk_mins": 6,
+      "rent_aed": 1399,
+      "bills_included": false,
+      "deposit_aed": "500 (refund terms unspecified)",
+      "commission_aed": "unspecified",
+      "red_flags": [
+        "Price discrepancy across Dubizzle mirrors (1,200 vs 1,399 AED) — confirm actual rate before viewing",
+        "Bills (DEWA, chiller, Wi-Fi) not explicitly confirmed in snippet",
+        "Commission and deposit refund terms unspecified"
+      ],
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFtJg2C8bB1UP-5WzxwRAZUXAdLWiSoK6CQqo8v8hWCWPwhbVX0X_aRFW4iNsBEHuFFKYhxwzPP8VJA4Q11vEFuiKDbcrjYDTllwGNc_gmIqXuOT6SudTnRYPysWi26p3ATZv6Z6_os9nrKXmQiVn4B3eHE1KMaNxNYCUrbrTEfvb4gVUYC6Wl3qlte8j9XEZvMHvQb_AuGfDCCEgrB0H5jBUHRRxCJdVyce3O7K5dgo9671Rr-0SV9MAVv8tUHA5DlAB_V",
+      "source": "dubizzle",
+      "first_seen": "2026-12-28",
+      "score": 76,
+      "status": "new",
+      "notes": "Posted Dec 21, 2026. Apartment with balcony access, shared bathroom, deposit 500 AED. Ask: Is it 1,399 AED all-in including DEWA, chiller, and Wi-Fi? Does the partition have a solid lockable door?"
+    },
+    {
+      "id": "room-20261228-barsha-heights-tecom-dubai-dubai-int",
+      "title": "Brand New Furnished Partition Near DIC Metro",
+      "room_type": "closed_partition",
+      "area": "Barsha Heights (Tecom), Dubai",
+      "nearest_metro": "Dubai Internet City Metro (Red Line)",
+      "walk_mins": 8,
+      "rent_aed": 1500,
+      "bills_included": false,
+      "deposit_aed": "unspecified",
+      "commission_aed": "unspecified",
+      "red_flags": [
+        "Bills (DEWA, chiller, Wi-Fi) not explicitly confirmed in snippet",
+        "Security deposit amount and refund policy unspecified",
+        "Commission/agent fee unspecified"
+      ],
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEHd_5oy-8fewAXQ6udaTHa0nGlAaUvrMxQQcD2UxTiVqabK8Ka45AfRB6gWRuI5AnBRwEsivzg5brIKB3DSfXO_o3LaegCU6PDFO0nFuz_JlJrxAMlqg2eTqIIR2yOxbiC8fYJJBZulROynoubsfLOQwjs1wKH-BNasUkcRaJwttsfJb1RYbRAnIzRQLuHe1hdVfkJV31tlKC6SkcHZVrdbjMprvwJTvjN6mmm6OxHACBQPClm18Y6XMIzhfA2S_ig4nM3A==",
+      "source": "dubizzle",
+      "first_seen": "2026-12-28",
+      "score": 74,
+      "status": "new",
+      "notes": "Furnished partition in Barsha Heights near DIC Metro. Ask: What is the refundable deposit, are all bills included, and how many tenants share the apartment?"
+    },
+    {
+      "id": "room-20261228-al-hamriya-bur-dubai-dubai-burjuman",
+      "title": "Partition Near BurJuman Metro Station Exit 4 (Villa)",
+      "room_type": "closed_partition",
+      "area": "Al Hamriya, Bur Dubai, Dubai",
+      "nearest_metro": "BurJuman Metro (Red & Green Lines)",
+      "walk_mins": 5,
+      "rent_aed": 1500,
+      "bills_included": false,
+      "deposit_aed": "unspecified",
+      "commission_aed": "unspecified",
+      "red_flags": [
+        "Villa partition — verify compliance/municipality status and overcrowding risk",
+        "Bills (DEWA, chiller, Wi-Fi) not confirmed in snippet",
+        "Deposit and commission unspecified"
+      ],
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFW939yiuzxfLWObdoWV2lGU2EU9pRWr14zWFWKFMVZbPI4uJGA5ZOuDjvlax71TdYCvFkgh5itFQyhn9lMhaVtHgkzFTOD3_E0Zmj5TAkDjL_VopcAkEiK597Xzrl-MSIsqed94yd6oF3Q_DF-tMgsbYnzJPnW2bikdpQSfxKPgdzh7vB-ZiXxnLSigo5G00LpMTPvOXpcW7rnnImMykRV-1vHq6grkwP4lNLpzIpVtZjeonExwclAs7qgEhR3yopWFNk=",
+      "source": "dubizzle",
+      "first_seen": "2026-12-28",
+      "score": 73,
+      "status": "new",
+      "notes": "Posted Dec 22, 2026. Located in a villa close to BurJuman Metro Exit 4. Ask: Confirm all bills inclusion, total occupants per bathroom, and refundable deposit terms."
+    },
+    {
+      "id": "room-20261228-al-nahda-1-al-nahda-dubai-dubai-stad",
+      "title": "Partition Room for Couple or 2 Persons Near Stadium Metro",
+      "room_type": "closed_partition",
+      "area": "Al Nahda 1, Al Nahda (Dubai), Dubai",
+      "nearest_metro": "Stadium Metro (Green Line)",
+      "walk_mins": 8,
+      "rent_aed": 1200,
+      "bills_included": false,
+      "deposit_aed": "unspecified",
+      "commission_aed": "unspecified",
+      "red_flags": [
+        "Bills (DEWA, chiller, Wi-Fi) not confirmed in snippet",
+        "Deposit and commission unspecified",
+        "Confirm single-tenant pricing and whether door is full-height lockable"
+      ],
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF9Y9Inwwx9OMG9eMWqGZGQNBuSutZu5N_Ia2ZDUbAOh557AcGGBAcZz4pjvh8JpIcMI5aZ95I2ERXZmXcM9tiUF1htm2DGcZIYb7pstnRxmz4Ow1lL9tamHTzy34L7sKTiKY2wfsDYlyTSWKx4b6MuxLdwisQdGSQh1b9C5PlXC3_VRp6qzTfrQaX36vpOBUsKyN3RTyR6mbvpLDEToKjXuz67dpIUL2_iEHXsS9nxx76bGHcgnJ_KVdQFZtiYIngD2og1SQ==",
+      "source": "dubizzle",
+      "first_seen": "2026-12-28",
+      "score": 72,
+      "status": "new",
+      "notes": "Posted Dec 3, 2026. Very affordable at 1,200 AED/mo near Stadium Metro. Ask: Is 1,200 AED inclusive of DEWA, AC, and Wi-Fi, and what is the deposit?"
+    },
+    {
+      "id": "room-20261228-al-mankhool-bur-dubai-dubai-burjuman",
+      "title": "Partition for Executive Indian Gents Near Metro (Al Mankhool)",
+      "room_type": "closed_partition",
+      "area": "Al Mankhool, Bur Dubai, Dubai",
+      "nearest_metro": "BurJuman / ADCB Metro (Red & Green Lines)",
+      "walk_mins": 7,
+      "rent_aed": 1500,
+      "bills_included": false,
+      "deposit_aed": "unspecified",
+      "commission_aed": "unspecified",
+      "red_flags": [
+        "Restrictive tenant preference (executive Indian gents only)",
+        "Bills (DEWA, chiller, Wi-Fi) not confirmed in snippet",
+        "Deposit and commission unspecified"
+      ],
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGqEil4v3sn2OpfaiyE4miv39T5BrmgEXG58rYnNuGb5ibHGO27xfj0QkNT8JOfoD36jyTk0quvMBnVSLhIOZthIStLItZCxKkupfGP9P5j6quFfIHXEpKWmn19YcBlZPy6ZziEeW81YqxFtagrpM4Feu69omWxHN_ja9OUTYR6iuTbkZFUMhEYJcepa9hcEf-bB6qreMpNMOVxcs9jhuvjL6vKV66BlQL_M6H5elXfhWnIY9AGiNmis3Q8bBK52nwvblnIqg0=",
+      "source": "dubizzle",
+      "first_seen": "2026-12-28",
+      "score": 70,
+      "status": "new",
+      "notes": "1,500 AED/mo in Al Mankhool near BurJuman/ADCB Metro. Ask: Confirm all bills inclusion, deposit amount, and whether the partition has a window."
+    },
+    {
+      "id": "room-20261228-discovery-gardens-dubai-al-furjan-me",
+      "title": "Single Partition Ready to Move In Next to Al Furjan Metro",
+      "room_type": "closed_partition",
+      "area": "Discovery Gardens, Dubai",
+      "nearest_metro": "Al Furjan Metro (Red Line)",
+      "walk_mins": 4,
+      "rent_aed": 1699,
+      "bills_included": false,
+      "deposit_aed": "unspecified",
+      "commission_aed": "unspecified",
+      "red_flags": [
+        "Right at the 1,700 AED ceiling — any excluded DEWA/chiller/Wi-Fi fee pushes it over budget",
+        "Deposit and commission unspecified",
+        "Category listing URL — verify exact unit availability"
+      ],
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGl5_7HtNeWaETRnpgKRdopVIoKK8d3bSEe1zvKm5QzkTJ_KCr3SOxWOs2MFjX5hMWIqYe0gjxPf6s1-XA3JJV8f7Ay8_5a5coVMT6zLRqDnbLcgg0sfzFx3fI_3OAXVSmJ_6jDvB8MyDv6f7OxxsYNxJZqPUjxYmLhwNAFi0eeAjvSoP3cn4utzQ==",
+      "source": "dubizzle",
+      "first_seen": "2026-12-28",
+      "score": 66,
+      "status": "new",
+      "notes": "Brand new single partition next to Al Furjan Metro at 1,699 AED/mo. Ask: Is 1,699 AED strictly all-inclusive (DEWA, chiller, Wi-Fi) with zero commission?"
+    },
+    {
       "id": "room-20261227-al-rigga-deira-dubai-al-rigga-metro",
       "title": "Fully Closed Partition with Window & Balcony – Near Metro (Al Rigga)",
       "room_type": "closed_partition",
@@ -876,6 +1083,8 @@
       "notes": "Fully furnished single partition marketed as 1,700 AED all inclusive near DIP Metro. Ask: (1) Is this unit still available? (2) What is the exact security deposit and commission (if any)? (3) Exact walking minutes to DIP Metro Station?"
     }
   ],
-  "updated_at": "2026-12-27T14:57:57+04:00",
-  "seen_job_ids": []
+  "updated_at": "2026-12-28T16:49:59+04:00",
+  "seen_job_ids": [
+    "VlBQa2NLaU9pVlVDZ2NmdUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbFF5YWxSSU5WUkdMVlptT1dscVF6RnlNakpJY20xc1dHOHhaR1ZzYzAxU05WbzFURmRRWjA5MVJUWjZPSGQ2VW1reFUyRlZaV2hyUTNBNGNuaFViMDVuY1RJNE5WZzViMWRHVEd0cmJqQlRja2RFTW5oS1psaHNXV3M1Tldsd1ZHMWZjVVIyYjNoTmJqTm1iV3hHUTNGcFUwVktTM0ZYWTIwM2NYWmlURTlSTUUxUk1tTVNGeTFHYjNsaE9XbE1TVzkxWlhkT05GQTRaVmRNTkZFMEdpSkJTRTR3UlRkSWRrZEZaMUk1YjNGQ1UwUjNOVTlKVm5wRFpGcGhXWEZXY1d0Qjo2NmRkZWQ5NQ"
+  ]
 }
