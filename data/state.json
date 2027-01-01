@@ -228,6 +228,99 @@
   ],
   "rooms": [
     {
+      "id": "room-20270101-ascana-1-al-barsha-1-dubai-insurance",
+      "title": "Fully Closed Partition Near Insurance Market Metro – Ascana 1, Al Barsha 1",
+      "room_type": "closed_partition",
+      "area": "Ascana 1, Al Barsha 1, Dubai",
+      "nearest_metro": "Insurance Market / Mashreq Metro (Red Line)",
+      "walk_mins": 1,
+      "rent_aed": 1500,
+      "bills_included": true,
+      "deposit_aed": "300 (refundable)",
+      "commission_aed": "unspecified",
+      "red_flags": [
+        "15 tenants listed in apartment (overcrowding risk)",
+        "Excluded DEWA/chiller not explicitly confirmed in body (only WiFi & gas listed)",
+        "Preferred nationalities specified (Indian, Sri Lankan, Nepalese, Filipino)",
+        "No window/balcony confirmed"
+      ],
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG0n6PUQlIFgnQMGHzL7g-AKV56gvi_x3R2dgWlAAiW7HR7_R5iA4RPMVH91TdkWWLLUTmDAxEwKvM1om3QOji8Nf0CrYM7s47GY7m_15OaGk5KFqU4UxjVZTdOQ7M1VjI3tXLT9s7DzYWcSM3utdiYGeSYcDYDXi2lxajYY3pGbrQODKBpkuQATd-AIG-yhfTD5BP2YPDMecRZXf8bR1ihH4U2enqBuwqZzpqNMs2mEFAXWZJSdLnam7_ICNloIy7kZz6ITg=",
+      "source": "dubizzle",
+      "first_seen": "2027-01-01",
+      "score": 84,
+      "status": "new",
+      "notes": "Updated Dec 29, 2026 by verified user (Raj Ranjan). Includes bed, cupboard, fridge, washer/dryer, cooking range, microwave, free WiFi, cooking gas, and 3x/week cleaning. Upfront cash: ~1,800 AED (rent + 300 deposit). Ask: Confirm DEWA & chiller are included with no caps, number of bathrooms for 15 tenants, and whether there is a window/AC vent."
+    },
+    {
+      "id": "room-20270101-al-bahri-building-al-nahda-2-dubai-s",
+      "title": "Brand New Luxury Loft Partition for Couple – Al Bahri Building, Al Nahda 2",
+      "room_type": "closed_partition",
+      "area": "Al Bahri Building, Al Nahda 2, Dubai",
+      "nearest_metro": "Stadium / Al Nahda Metro (Green Line)",
+      "walk_mins": null,
+      "rent_aed": 1300,
+      "bills_included": true,
+      "deposit_aed": "300 (refund terms unspecified)",
+      "commission_aed": "unspecified",
+      "red_flags": [
+        "Deposit refund terms and notice period not stated",
+        "Walk time to nearest Metro not stated (Al Nahda 2 is often 10-15+ min walk)",
+        "Commission/admin fee unspecified"
+      ],
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFCPqMxCvRzTBICnh7HtbYxQFV68QBijS8HtYzZJHURs4v3MyoEEQlnrXJ50R7mZ4pxqzro6XJ_HcnQ1QW4VflEUG_OPm6WvXy_VPUbmaHYEfI3gxiqrdheiDCKrKrdask_UCJDHxfsMAvHCcbNNYjZ0_FiT_CWQkU4QrtG60c8rcIXzhr7YaqVJH4Qki-lDx4oZv0uVVRD9wnp_4ssPH4cBC_xTejC6s-1TnObzS_6C_MDcQnvyAuT_YJh_aTF723BpK1idjM=",
+      "source": "dubizzle",
+      "first_seen": "2027-01-01",
+      "score": 80,
+      "status": "new",
+      "notes": "Posted by verified user. Headline explicitly states all bills included; security deposit is 300 AED; shared bathroom. Upfront cash: ~1,600 AED (rent + 300 deposit). Ask: Exact walking minutes to Stadium/Al Nahda Metro, confirmation that DEWA/chiller/Wi-Fi are all included, and written deposit refund terms."
+    },
+    {
+      "id": "room-20270101-noor-building-3-al-mankhool-bur-duba",
+      "title": "Loft Partition for Single/Couple – Opposite BurJuman Metro Exit 3 (Noor Building 3)",
+      "room_type": "closed_partition",
+      "area": "Noor Building 3, Al Mankhool, Bur Dubai, Dubai",
+      "nearest_metro": "BurJuman Metro (Red & Green Lines)",
+      "walk_mins": 2,
+      "rent_aed": 1600,
+      "bills_included": false,
+      "deposit_aed": "unspecified",
+      "commission_aed": "unspecified",
+      "red_flags": [
+        "Bills included not explicitly confirmed",
+        "Deposit and commission unspecified",
+        "Potential price mismatch across listing snippets (some show 1,800 AED)"
+      ],
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGk3JLlKWhZppwdhKBF11_sbYlF-67yrtukGBzJaemEOMZzJHg_VA0NoeeF8PtqRnM0NXWi1SIXxwcUdHWLsfy2UhRZJdqz_AChgaTPSRgsUFu7XmGrcigpw3rdWhxqLyKnV4Vromi2XXmerWCEVHU6BR1-Y_JPL5Q3tof0OQYb0E0wCfG-1KEfAjMW9OYitmq77mKzSz1fDAPMyQAw8h9jdKaaDa4Zol425qwF",
+      "source": "dubizzle",
+      "first_seen": "2027-01-01",
+      "score": 76,
+      "status": "new",
+      "notes": "Active listing by verified user directly opposite BurJuman Metro Exit 3 (major Red/Green interchange). Upfront cash: 1,600 AED + deposit/commission TBD. Ask: Confirm exact rent (1,600 vs 1,800 AED), whether DEWA/chiller/Wi-Fi are included, and security deposit amount."
+    },
+    {
+      "id": "room-20270101-al-fahad-tower-2-barsha-heights-teco",
+      "title": "Private Room – Al Fahad Tower 2, Barsha Heights (Tecom)",
+      "room_type": "private_room",
+      "area": "Al Fahad Tower 2, Barsha Heights (Tecom), Dubai",
+      "nearest_metro": "Dubai Internet City Metro (Red Line)",
+      "walk_mins": 8,
+      "rent_aed": 1700,
+      "bills_included": true,
+      "deposit_aed": "unspecified",
+      "commission_aed": "unspecified",
+      "red_flags": [
+        "At hard budget ceiling (1,700 AED/mo)",
+        "Deposit and commission unspecified",
+        "No guarantee of full private room vs partitioned room (confirm in person)"
+      ],
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHBVgFlaMC5FIt1MjBVpv_GjXA6mCBdZrCVtmDcQicp1C7Fi1v-I1ZuEfiUakbz4M3mu7_iiqUgmw16Kvr3Tth0NRL7nZhsDrxM_5dWGAMjLo5ckTteC-trfSz5OuGPGuPzeDHFrJrrypkm-cD8q1B-NSs7s0JCawzE6y7KqwSIeVY8inl-7kFfkp4FmHyQRmIwl81R-sey1HnzQyqchYKiTNCMEyYRGDk8r_UHg6ZQXZvCnCUTQYAaOvunyJpFFggRtERxlRA=",
+      "source": "dubizzle",
+      "first_seen": "2027-01-01",
+      "score": 74,
+      "status": "new",
+      "notes": "Listed as Private Room at 1,700 AED/mo for professionals only with all bills inclusive near metro and bus. Ask: Confirm it is a true private room with a solid lockable door and window, total deposit required, and no broker commission."
+    },
+    {
       "id": "room-20261231-al-rigga-deira-dubai-al-rigga-metro",
       "title": "Single Partition for Male – 5 Min to Al Rigga Metro",
       "room_type": "closed_partition",
@@ -1781,12 +1874,14 @@
       "notes": "Fully furnished single partition marketed as 1,700 AED all inclusive near DIP Metro. Ask: (1) Is this unit still available? (2) What is the exact security deposit and commission (if any)? (3) Exact walking minutes to DIP Metro Station?"
     }
   ],
-  "updated_at": "2026-12-31T15:57:23+04:00",
+  "updated_at": "2027-01-01T16:13:29+04:00",
   "seen_job_ids": [
     "VlBQa2NLaU9pVlVDZ2NmdUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbFF5YWxSSU5WUkdMVlptT1dscVF6RnlNakpJY20xc1dHOHhaR1ZzYzAxU05WbzFURmRRWjA5MVJUWjZPSGQ2VW1reFUyRlZaV2hyUTNBNGNuaFViMDVuY1RJNE5WZzViMWRHVEd0cmJqQlRja2RFTW5oS1psaHNXV3M1Tldsd1ZHMWZjVVIyYjNoTmJqTm1iV3hHUTNGcFUwVktTM0ZYWTIwM2NYWmlURTlSTUUxUk1tTVNGeTFHYjNsaE9XbE1TVzkxWlhkT05GQTRaVmRNTkZFMEdpSkJTRTR3UlRkSWRrZEZaMUk1YjNGQ1UwUjNOVTlKVm5wRFpGcGhXWEZXY1d0Qjo2NmRkZWQ5NQ",
     "dVJ4VWxkYS1EWUxCdHBIR0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXbFZNYXpad05IaHBVM042YzFoclVEVnlPRWRyU25aUVdHdEhkSGxzTkZRMllsb3haVVJCZWpnd2IxRnNZbVZoTkRWNE9UaFVjVEpvWWxNek9UbG9RWGRqV1VoclZqWmFZaTFqZW5KZmNsOHRNek4xVnkwM04wVTBOMnc1ZEUxSVdXbHJOMkZwVUUxbWFsUnZaMmx2WWxCMGRYbHdWVVZRYm14aGVHMWpUVE5yYVdwcldVd1NGMHBGVFRKaExVdEZTMDVUTVhkUVFWQnNUVWg1ZDFGekdpSkJTRTR3UlRkSFRTMVRWVk5xYmswd1RXTkdPV0ZhUlU1WlpWRm9YMjlKYjJSMzphNTEyMjRiMw",
     "ZWk2aTRBaUhtam1BdWpmU0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZa2hvYkZSWlpWRTBjRU54T1VGMWFHOXVOVXR3T1cxSVpHZFFMVWh4VEY5Mk4zSnZSSE14VEhJdGN5MXlNa1E1T1hkdVIySnhiMG95TkZObVlYSndUemMyT0ZBMlpsbFZiMHRCWW5adFpDMHpOM1pIYUVsell6aHVORE50VlhoTlF6TmtXa0pVWkdabGRIbHlNbGQ0V2w5Q1REQnVjbVJvWjBWeGFGUTRWREI1TVZGaVRua1NGMHBGVFRKaExVdEZTMDVUTVhkUVFWQnNUVWg1ZDFGekdpSkJTRTR3UlRkRmJYVldhWEU1ZDI1c2NIcHFla3cxVXpGc2FYRjRiWEZwYW10Qjo4ZDYxMmU3MA",
     "VlBQa2NLaU9pVlVDZ2NmdUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXWEJoVERCb2NGSkNiRjgyVmpCWVdFTk9UMU5PTkdsRmF6Rm1YMWhFTkU5dVJERlVjRWRRYW5vemMwNDBTMlZhTVd0bE56UXdUWFJ2VGpOcFVWVjBiR2xLWkVsNlZHMTVXalJvWDJnd01qbGhNVW8xT1hOV016TlBOM2wxUXkxSVNrbHVZMjFrTXpCcUxWOURlbHA1UkhSME5GWmhSbXR3YjJad1pUQnBkRGMyUkhKb2JFY1NGMHBGVFRKaExVdEZTMDVUTVhkUVFWQnNUVWg1ZDFGekdpSkJTRTR3UlRkSFpUQlplbVZHUjBoYU5WUm9SbmxzZERWWk4wOWthak5xUWtSQjo2NmRkZWQ5NQ",
-    "QkUyWG9wRXg5eUlWRDh5MkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXalk1UmxCUlVVUnROV05QYWpONlZVUjNlR0k0UWt0c2JYUm5VM053UTNGbWIxbDRUamx3UVc5Nk5HUmZOMWxSVjFsdWFHWkRaMkpYYWpSdldrSnNSVUl6Tm1sNGVVdEJWVVpVVDNabmJVVlhaMXBQWm5GU1VHUmpTMUJNZEV4eFJWRnRWRlpGU2pGbGMyNXBPR1pCTlVrM2JtaG9SemxyVURGNk16ZGxVMVJ2ZFVGVGRsSVNGMHBGVFRKaExVdEZTMDVUTVhkUVFWQnNUVWg1ZDFGekdpSkJTRTR3UlRkSVpqRjVPRjh5VEdKZmRGaE5SSFYzT0dwSE5sOVlhR0pIZUc1Mzo1ODUxOTljNg"
+    "QkUyWG9wRXg5eUlWRDh5MkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXalk1UmxCUlVVUnROV05QYWpONlZVUjNlR0k0UWt0c2JYUm5VM053UTNGbWIxbDRUamx3UVc5Nk5HUmZOMWxSVjFsdWFHWkRaMkpYYWpSdldrSnNSVUl6Tm1sNGVVdEJWVVpVVDNabmJVVlhaMXBQWm5GU1VHUmpTMUJNZEV4eFJWRnRWRlpGU2pGbGMyNXBPR1pCTlVrM2JtaG9SemxyVURGNk16ZGxVMVJ2ZFVGVGRsSVNGMHBGVFRKaExVdEZTMDVUTVhkUVFWQnNUVWg1ZDFGekdpSkJTRTR3UlRkSVpqRjVPRjh5VEdKZmRGaE5SSFYzT0dwSE5sOVlhR0pIZUc1Mzo1ODUxOTljNg",
+    "ZWk2aTRBaUhtam1BdWpmU0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbFExVGpKVlNGUmxiR0p4TFdzMGIyTkVTR1E1T0VZd1NsOUxWbEJKVlZVelYxVnhaMFJyUVdka1UySmZWbmhwUXkxVFNGOXlTRE5XVFd0SmJtSjVNMGRQTWs5ZlVWZExiWEYxZGxOeU9YZEZOaTAwUkVsV1JXazJUa1UxUmxwWlZuQnRNekozTldWTk5EaHJOV1U0VldSd1NFNUZWRzR3VVdGS2IzTm9aVEk0VDNReGVqa1NGMkphWnpOaExWOXZRMGxMZWpGelVWQnpkRU5yZFZFd0dpSkJTRTR3UlRkSGFHazJXRzR4Ynpoc01UZFhWRWg1TFdWNGNXZDVkMkpzUjJ0Ujo4ZDYxMmU3MA",
+    "VlBQa2NLaU9pVlVDZ2NmdUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVE56YTBORk4zcGllbGRHT0V0cU1tWlRORzVoTVdVMWN5MUxWRGM1WVZWTWNITjZXbVZ3WW5obGNsUmlOR2xxUlhWM1dXTmFObFJIV1VGSk1IUTRlVGQxTXpaVldHUjZSakJRVGxaSFowMDVWbmRKWlV3NGRVc3hSRVpWYVVKSGRWOXJhMEZDYkhNNVNYTkVZazFOTnpWaGRtUnVXRWhSYjNsbU9UWlBkRlpMWlZaYVMzQVNGMkphWnpOaExWOXZRMGxMZWpGelVWQnpkRU5yZFZFd0dpSkJTRTR3UlRkSFZtVlpYMkppTUhsbFVXOUNiMFpGUTBRME5WTmxhelJUYkZsUjo2NmRkZWQ5NQ"
   ]
 }
